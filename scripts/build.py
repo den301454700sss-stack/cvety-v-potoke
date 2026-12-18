@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 import markdown
+from seo import generate
 from markdown.extensions import toc
 from lxml import html
 from catalog import price
@@ -75,3 +76,5 @@ for path in out.glob('*.html'):
         if target and ':' not in target and not (out / target).is_file():
             raise ValueError(f'Broken link in {path}: {target}')
 print(len(list(out.glob('*.html'))), 'pages built')
+
+generate(out, data)
