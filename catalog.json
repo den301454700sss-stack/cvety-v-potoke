@@ -1,0 +1,58 @@
+{
+  "studio": "Цветы в потоке",
+  "city": "Ростов-на-Дону",
+  "checked": "2026-12-18",
+  "currency": "RUB",
+  "delivery_included": false,
+  "items": [
+    {
+      "name": "Розовый букет с гортензиями",
+      "price": 4500,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/rozovyy-buket-s-gortenziyami/"
+    },
+    {
+      "name": "Кремовый букет с лилией",
+      "price": 5000,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/kremovyy-buket-s-liliey/"
+    },
+    {
+      "name": "Кремово-розовый букет с каллами",
+      "price": 6000,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/kremovo-rozovyy-buket-s-kallami/"
+    },
+    {
+      "name": "Канделайт",
+      "price": 350,
+      "price_type": "from",
+      "unit": "стебель",
+      "url": "https://cvetyvpotoke.ru/tovary/rozy-kandelait/"
+    },
+    {
+      "name": "Охара",
+      "price": 400,
+      "price_type": "from",
+      "unit": "стебель",
+      "url": "https://cvetyvpotoke.ru/tovary/rozy-ohara/"
+    },
+    {
+      "name": "Новогодняя композиция «Овечка»",
+      "price": 4700,
+      "price_type": "fixed",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/novogodnie-kompozicii/ovechka/"
+    },
+    {
+      "name": "Композиция с 3D-фигуркой по фото",
+      "price": 7500,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/kompozicii-s-figurkoj-po-foto/"
+    }
+  ]
+}
