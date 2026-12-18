@@ -80,7 +80,12 @@ def audit(out, data):
         f.write('Sitemap: '+BASE+'sitemap-images.xml\n')
     urls = sorted(remote)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = dict(zip(urls,pool.map(status,urls)))
+        # Avoid repeated requests when the runner cannot reach the studio.
+        results = dict(zip(urls[:4],pool.map(status,urls[:4])))
+        if set(results.values()) == {'unverified'}:
+            results.update(dict.fromkeys(urls[4:], 'skipped after four network failures'))
+        else:
+            results.update(zip(urls[4:],pool.map(status,urls[4:])))
     errors = {k:v for k,v in results.items() if v!='ok'}
     if errors:
         print(f'::warning::{len(errors)} studio links need review. See health.json. Timeouts do not prove removal.')
