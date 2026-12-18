@@ -64,6 +64,7 @@ def generate(out, data):
         payload = json.dumps({'@context': 'https://schema.org', '@graph': [site, page]},
                              ensure_ascii=False).replace('<', '\\u003c')
         head = (f'<link rel="canonical" href="{url}">\n'
+                f'<link rel="icon" href="{urljoin(BASE, "/favicon.ico")}">\n'
                 f'<link rel="sitemap" type="application/xml" href="{BASE}sitemap.xml">\n'
                 f'<script type="application/ld+json">{payload}</script>\n')
         if home:

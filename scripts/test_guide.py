@@ -21,6 +21,7 @@ for row in flowers:
     assert row['credit']['author'] and row['credit']['license']
 for path in site.glob('*.html'):
     tree = html.fromstring(path.read_text())
+    assert tree.xpath('//head/link[@rel="icon"]/@href') == [urljoin(BASE, '/favicon.ico')], path
     for ref in tree.xpath('//@src | //@href'):
         name = ref.split('#')[0]
         if name and ':' not in name:
