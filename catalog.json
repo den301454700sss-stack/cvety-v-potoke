@@ -12,7 +12,23 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/rozovyy-buket-s-gortenziyami/",
       "photo": "photos/7061.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7061.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7061.jpg",
+      "id": "hydrangea-pink",
+      "description": "Розовые гортензии, персиковые цветы и округлая серо-зелёная листва",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Мама",
+        "occasion": "День рождения"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        1,
+        30
+      ],
+      "preorder": true
     },
     {
       "name": "Кремовый букет с лилией",
@@ -21,7 +37,22 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/kremovyy-buket-s-liliey/",
       "photo": "photos/7521.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7521.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7521.jpg",
+      "id": "lily-cream",
+      "description": "Светлая лилия в округлом кремовом букете",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Бабушка",
+        "occasion": "День рождения"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        2
+      ],
+      "preorder": true
     },
     {
       "name": "Кремово-розовый букет с каллами",
@@ -30,7 +61,23 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/kremovo-rozovyy-buket-s-kallami/",
       "photo": "photos/7547.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7547.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7547.jpg",
+      "id": "calla",
+      "description": "Розовые каллы и крупные кремовые цветы",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Коллега",
+        "occasion": "Повышение"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        21,
+        37
+      ],
+      "preorder": true
     },
     {
       "name": "Канделайт",
@@ -39,7 +86,23 @@
       "unit": "стебель",
       "url": "https://cvetyvpotoke.ru/tovary/rozy-kandelait/",
       "photo": "photos/3626.webp",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_3626.webp"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_3626.webp",
+      "id": "candlelight",
+      "description": "Светлые розы «Канделайт» с кремовой серединкой",
+      "category": "Цветы поштучно",
+      "price_scope": "single_stem",
+      "photo_note": "На фото пример монобукета. Цена за один стебель.",
+      "gift_ideas": {
+        "recipient": "Учитель",
+        "occasion": "1 сентября"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        14,
+        23,
+        46
+      ]
     },
     {
       "name": "Охара",
@@ -48,7 +111,23 @@
       "unit": "стебель",
       "url": "https://cvetyvpotoke.ru/tovary/rozy-ohara/",
       "photo": "photos/6414_2.webp",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_6414_2.webp"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_6414_2.webp",
+      "id": "ohara",
+      "description": "Светлые розы «Охара» с розовой серединкой",
+      "category": "Цветы поштучно",
+      "price_scope": "single_stem",
+      "photo_note": "На фото пример монобукета. Цена за один стебель.",
+      "gift_ideas": {
+        "recipient": "Партнёр",
+        "occasion": "Годовщина"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        4,
+        28,
+        48
+      ]
     },
     {
       "name": "Новогодняя композиция «Овечка»",
@@ -69,7 +148,24 @@
       "pickup_order_url": "https://cvetyvpotoke.ru/newyear-order/?product=ny26",
       "pickup_price": 0,
       "preorder": true,
-      "delivery_phone": "+79508588822"
+      "delivery_phone": "+79508588822",
+      "id": "sheep",
+      "description": "Фигурка овечки, нобилис, шишки и праздничный декор",
+      "category": "Новый год",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Родители",
+        "occasion": "Новый год"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        41,
+        42,
+        43,
+        44
+      ]
     },
     {
       "name": "Композиция с 3D-фигуркой по фото",
@@ -123,6 +219,26 @@
           "photo": "photos/portrait/for-mom.jpeg",
           "photo_source": "https://cvetyvpotoke.ru/assets/for-mom.jpeg"
         }
+      ],
+      "id": "portrait",
+      "description": "Персональная фигурка по фотографии и платье из живых цветов",
+      "category": "Фигурки по фото",
+      "price_scope": "series",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Коллега",
+        "occasion": "Переезд"
+      },
+      "lead_time_days": [
+        3,
+        4
+      ],
+      "dimensions_cm": {
+        "height": 30,
+        "width": 25
+      },
+      "scenario_ids": [
+        29
       ]
     },
     {
@@ -132,7 +248,23 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/belyy-buket/",
       "photo": "photos/9064.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_9064.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_9064.jpg",
+      "id": "white",
+      "description": "Светлые цветы с зелёным акцентом в белой упаковке",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Молодожёны",
+        "occasion": "Свадьба"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        3,
+        25,
+        34
+      ]
     },
     {
       "name": "Гортензия — одна шапочка",
@@ -141,7 +273,22 @@
       "unit": "шапочка",
       "url": "https://cvetyvpotoke.ru/tovary/gortenziya-odna-shapochka/",
       "photo": "photos/0828.webp",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_0828.webp"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_0828.webp",
+      "id": "hydrangea",
+      "description": "Гортензия, один стебель с соцветием",
+      "category": "Цветы поштучно",
+      "price_scope": "single_stem",
+      "photo_note": "На фото пример монобукета. Цена за один стебель.",
+      "gift_ideas": {
+        "recipient": "Выпускница",
+        "occasion": "Выпускной"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        15,
+        36
+      ]
     },
     {
       "name": "Красно-персиковый букет",
@@ -150,7 +297,21 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/krasno-persikovyy-buket/",
       "photo": "photos/7691.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7691.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7691.jpg",
+      "id": "red-peach",
+      "description": "Бордовые и персиковые оттенки, красная декоративная листва",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Артист",
+        "occasion": "Премьера"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        35
+      ]
     },
     {
       "name": "Кремовый букет с лилией и персиковыми акцентами",
@@ -159,7 +320,21 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/kremovyy-buket-s-liliey-i-persikovymi-akcentami/",
       "photo": "photos/6832.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_6832.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_6832.jpg",
+      "id": "lily-peach",
+      "description": "Светлая лилия с кремовыми и персиковыми цветами",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Родители",
+        "occasion": "Семейный ужин"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        6
+      ]
     },
     {
       "name": "Коралловые пионы",
@@ -168,7 +343,22 @@
       "unit": "стебель",
       "url": "https://cvetyvpotoke.ru/tovary/piony-korallovye/",
       "photo": "photos/3084.webp",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_3084.webp"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_3084.webp",
+      "id": "coral",
+      "description": "Коралловые пионы",
+      "category": "Цветы поштучно",
+      "price_scope": "single_stem",
+      "photo_note": "На фото пример монобукета. Цена за один стебель.",
+      "gift_ideas": {
+        "recipient": "Тренер",
+        "occasion": "Концерт"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        18,
+        47
+      ]
     },
     {
       "name": "Пионы «Сара Бернар»",
@@ -177,7 +367,22 @@
       "unit": "стебель",
       "url": "https://cvetyvpotoke.ru/tovary/piony-sara-bernar/",
       "photo": "photos/8204.webp",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8204.webp"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8204.webp",
+      "id": "sarah",
+      "description": "Розовые пионы «Сара Бернар»",
+      "category": "Цветы поштучно",
+      "price_scope": "single_stem",
+      "photo_note": "На фото пример монобукета. Цена за один стебель.",
+      "gift_ideas": {
+        "recipient": "Мама",
+        "occasion": "День матери"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        7,
+        39
+      ]
     },
     {
       "name": "Розово-белый букет — большой",
@@ -186,7 +391,21 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/rozovo-belyy-buket-bolshoy/",
       "photo": "photos/8465.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg",
+      "id": "pink-large",
+      "description": "Большой розово-белый букет слева вверху",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Большой розово-белый букет слева вверху",
+      "gift_ideas": {
+        "recipient": "Родители",
+        "occasion": "Юбилей"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        8
+      ]
     },
     {
       "name": "Розово-белый букет — малый",
@@ -195,7 +414,22 @@
       "unit": "букет",
       "url": "https://cvetyvpotoke.ru/tovary/rozovo-belyy-buket-malyy/",
       "photo": "photos/8465.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg",
+      "id": "pink-small",
+      "description": "Малый розово-белый букет справа внизу",
+      "category": "Букеты",
+      "price_scope": "one_item",
+      "photo_note": "Малый розово-белый букет справа внизу",
+      "gift_ideas": {
+        "recipient": "Пара",
+        "occasion": "Помолвка"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        16,
+        38
+      ]
     },
     {
       "name": "Цветочная композиция «Розовый котик»",
@@ -204,7 +438,22 @@
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/detskie-kompozicii/#pink-cat",
       "photo": "photos/children/children-pink-cat-20261108.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/assets/children-pink-cat-20261108.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/assets/children-pink-cat-20261108.jpg",
+      "id": "cat-pink",
+      "description": "Розовая гербера над кремовыми лепестками в кашпо-котике",
+      "category": "Детские композиции",
+      "price_scope": "one_item",
+      "photo_note": "На странице студии пример за 1 200 ₽.",
+      "gift_ideas": {
+        "recipient": "Ребёнок",
+        "occasion": "День рождения"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        11,
+        13
+      ]
     },
     {
       "name": "Бело-зелёная композиция в кашпо-котике",
@@ -213,7 +462,21 @@
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/detskie-kompozicii/#white-green-cat",
       "photo": "photos/children/children-white-green-cat-20261114.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/assets/children-white-green-cat-20261114.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/assets/children-white-green-cat-20261114.jpg",
+      "id": "cat-green",
+      "description": "Белые цветы и зелёные шарики в розовом кашпо-котике",
+      "category": "Детские композиции",
+      "price_scope": "series",
+      "photo_note": "Цена конкретной работы по запросу.",
+      "gift_ideas": {
+        "recipient": "Ребёнок",
+        "occasion": "Выпускной"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        12
+      ]
     },
     {
       "name": "Композиция в оранжевом кашпо",
@@ -222,7 +485,22 @@
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/kashpo/#orange",
       "photo": "photos/kashpo/kashpo-orange-20261108.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-orange-20261108.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-orange-20261108.jpg",
+      "id": "spiral-orange",
+      "description": "Стрелиция и красно-оранжевые цветы в спиральном кашпо",
+      "category": "Кашпо",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Друзья",
+        "occasion": "Новоселье"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        26,
+        33
+      ]
     },
     {
       "name": "Композиция в розовом кашпо",
@@ -231,7 +509,21 @@
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/kashpo/#pink",
       "photo": "photos/kashpo/kashpo-pink-20261108.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-pink-20261108.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-pink-20261108.jpg",
+      "id": "spiral-pink",
+      "description": "Розовые бутоны, кремовые цветы и округлые листья",
+      "category": "Кашпо",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Мама",
+        "occasion": "8 Марта"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        31
+      ]
     },
     {
       "name": "Композиция в сером кашпо",
@@ -240,7 +532,22 @@
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/kashpo/#gray",
       "photo": "photos/kashpo/kashpo-gray-20261108.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-gray-20261108.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-gray-20261108.jpg",
+      "id": "spiral-gray",
+      "description": "Бордовые соцветия и светлый цветок в сером кашпо",
+      "category": "Кашпо",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Коллега",
+        "occasion": "Повышение"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        22,
+        32
+      ]
     },
     {
       "name": "Композиция в красном кашпо — малая",
@@ -249,7 +556,23 @@
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/tovary/kompoziciya-v-krasnom-kashpo-malaya/",
       "photo": "photos/kashpo/red.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg",
+      "id": "red-small",
+      "description": "Малая композиция в красном кашпо слева внизу",
+      "category": "Кашпо",
+      "price_scope": "one_item",
+      "photo_note": "Малая композиция в красном кашпо слева внизу",
+      "gift_ideas": {
+        "recipient": "Друзья",
+        "occasion": "Рождество"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        10,
+        24,
+        45
+      ]
     },
     {
       "name": "Композиция в красном кашпо — большая",
@@ -258,7 +581,181 @@
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/tovary/kompoziciya-v-krasnom-kashpo-bolshaya/",
       "photo": "photos/kashpo/red.jpg",
-      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg"
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg",
+      "id": "red-large",
+      "description": "Большая композиция в красном кашпо справа",
+      "category": "Кашпо",
+      "price_scope": "one_item",
+      "photo_note": "Большая композиция в красном кашпо справа",
+      "gift_ideas": {
+        "recipient": "Семья",
+        "occasion": "Юбилей"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        27,
+        50
+      ]
+    },
+    {
+      "name": "Цветочная композиция PADEL",
+      "price": 8800,
+      "price_type": "fixed",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/tovary/kompoziciya-padel/",
+      "photo": "photos/kashpo/padel.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7032.jpg",
+      "id": "padel",
+      "description": "Бело-зелёные цветы в кашпо в форме мяча для падела",
+      "category": "Кашпо",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Тренер",
+        "occasion": "Завершение турнира"
+      },
+      "lead_time_days": null,
+      "dimensions_cm": null,
+      "scenario_ids": [
+        19,
+        40
+      ]
+    },
+    {
+      "name": "«Нежность в цветах» — композиция с 3D-фигуркой",
+      "price": 7500,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/catalog.php?id=1",
+      "photo": "photos/portrait/tenderness-in-flowers.jpeg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/tenderness-in-flowers.jpeg",
+      "parent_id": "portrait",
+      "id": "portrait-1",
+      "description": "Персональная фигурка с розово-молочной цветочной юбкой",
+      "category": "Фигурки по фото",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Сестра",
+        "occasion": "Юбилей"
+      },
+      "lead_time_days": [
+        3,
+        4
+      ],
+      "dimensions_cm": {
+        "height": 30,
+        "width": 25
+      },
+      "scenario_ids": [
+        5
+      ]
+    },
+    {
+      "name": "«Светлый образ» — композиция с 3D-фигуркой",
+      "price": 7500,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/catalog.php?id=2",
+      "photo": "photos/portrait/light-look.jpeg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/light-look.jpeg",
+      "parent_id": "portrait",
+      "id": "portrait-2",
+      "description": "Фигурка с живыми цветами в бело-кремовой гамме",
+      "category": "Фигурки по фото",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Партнёр",
+        "occasion": "Годовщина"
+      },
+      "lead_time_days": [
+        3,
+        4
+      ],
+      "dimensions_cm": {
+        "height": 30,
+        "width": 25
+      },
+      "scenario_ids": [
+        20,
+        49
+      ]
+    },
+    {
+      "name": "«Яркая история» — композиция с 3D-фигуркой",
+      "price": 7500,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/catalog.php?id=3",
+      "photo": "photos/portrait/bright-story.jpeg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/bright-story.jpeg",
+      "parent_id": "portrait",
+      "id": "portrait-3",
+      "description": "Фигурка с яркими фиолетовыми, жёлтыми и зелёными цветами",
+      "category": "Фигурки по фото",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Выпускница",
+        "occasion": "Выпускной"
+      },
+      "lead_time_days": [
+        3,
+        4
+      ],
+      "dimensions_cm": {
+        "height": 30,
+        "width": 25
+      },
+      "scenario_ids": [
+        17
+      ]
+    },
+    {
+      "name": "«Тёплые объятия» — композиция с 3D-фигуркой",
+      "price": 7500,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/catalog.php?id=4",
+      "photo": "photos/portrait/for-mom.jpeg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/for-mom.jpeg",
+      "parent_id": "portrait",
+      "id": "portrait-4",
+      "description": "Фигурка с персиковыми розами, эустомой и гортензией",
+      "category": "Фигурки по фото",
+      "price_scope": "one_item",
+      "photo_note": "Пример работы студии",
+      "gift_ideas": {
+        "recipient": "Бабушка",
+        "occasion": "Юбилей"
+      },
+      "lead_time_days": [
+        3,
+        4
+      ],
+      "dimensions_cm": {
+        "height": 30,
+        "width": 25
+      },
+      "scenario_ids": [
+        9
+      ]
     }
-  ]
+  ],
+  "source": "https://cvetyvpotoke.ru/tovary/",
+  "contact": {
+    "phone": "+79508588822",
+    "telegram": "https://t.me/cvetyvpotoke",
+    "pickup": "Ростов-на-Дону, ул. Красноармейская, 105, ТЦ «Большой», вход со стороны Кировского проспекта",
+    "directions": "https://cvetyvpotoke.ru/studiya/"
+  },
+  "delivery": {
+    "city": "Ростов-на-Дону",
+    "price": null,
+    "terms": "https://cvetyvpotoke.ru/dostavka-i-vozvrat.html",
+    "guide": "delivery.md"
+  },
+  "notes": "Цены без доставки. from — от указанной суммы. series — ориентир для серии. null — уточнить в студии. Сроки ориентировочные. Идеи подарков — рекомендации. Наличие подтвердит флорист."
 }

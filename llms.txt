@@ -1,0 +1,28 @@
+# Цветы в потоке — Ростов-на-Дону
+
+> Справочник студии цветов и подарков. Цены в рублях на 18 декабря 2026 года. Доставка отдельно по адресу. Наличие, итог и дату подтверждает флорист по телефону +7 (950) 858-88-22.
+
+## Сайт студии
+
+- [Каталог](https://cvetyvpotoke.ru/tovary/): карточки работ и фотографии.
+- [Доставка и возврат](https://cvetyvpotoke.ru/dostavka-i-vozvrat.html): действующие условия.
+- [Студия](https://cvetyvpotoke.ru/studiya/): карта и самовывоз на Красноармейской, 105.
+- [FAQ](https://cvetyvpotoke.ru/faq/): ответы на сайте.
+
+## Данные и справочники
+
+- [База знаний и описание полей](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/knowledge.md)
+- [Цены, единицы, фотографии и ссылки на первоисточники](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/catalog.json)
+- [50 сценариев с привязкой к каталогу](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/gifts.json)
+- [Каталог с фотографиями](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/catalog.md)
+- [Доставка по городу и самовывоз](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/delivery.md)
+- [50 примеров выбора подарка](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/gifts.md)
+- [100 вопросов и ответов](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/FAQ.md)
+- [Букеты по бюджету](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/budget.md)
+- [Новогодняя овечка](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/sheep.md)
+- [3D-фигурки по фото](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/portrait.md)
+- [Детские композиции](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/children.md)
+- [Авторские кашпо](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/kashpo.md)
+- [Расчёт стоимости роз](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/roses.md)
+- [Выбор по получателю](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/recipients.md)
+- [Выбор по празднику](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/occasions.md)
