@@ -196,6 +196,69 @@
       "url": "https://cvetyvpotoke.ru/tovary/rozovo-belyy-buket-malyy/",
       "photo": "photos/8465.jpg",
       "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg"
+    },
+    {
+      "name": "Цветочная композиция «Розовый котик»",
+      "price": 1200,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/detskie-kompozicii/#pink-cat",
+      "photo": "photos/children/children-pink-cat-20261108.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/children-pink-cat-20261108.jpg"
+    },
+    {
+      "name": "Бело-зелёная композиция в кашпо-котике",
+      "price": 1200,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/detskie-kompozicii/#white-green-cat",
+      "photo": "photos/children/children-white-green-cat-20261114.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/children-white-green-cat-20261114.jpg"
+    },
+    {
+      "name": "Композиция в оранжевом кашпо",
+      "price": 9000,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/kashpo/#orange",
+      "photo": "photos/kashpo/kashpo-orange-20261108.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-orange-20261108.jpg"
+    },
+    {
+      "name": "Композиция в розовом кашпо",
+      "price": 9000,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/kashpo/#pink",
+      "photo": "photos/kashpo/kashpo-pink-20261108.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-pink-20261108.jpg"
+    },
+    {
+      "name": "Композиция в сером кашпо",
+      "price": 9000,
+      "price_type": "from",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/kashpo/#gray",
+      "photo": "photos/kashpo/kashpo-gray-20261108.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/assets/kashpo-gray-20261108.jpg"
+    },
+    {
+      "name": "Композиция в красном кашпо — малая",
+      "price": 3500,
+      "price_type": "fixed",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/tovary/kompoziciya-v-krasnom-kashpo-malaya/",
+      "photo": "photos/kashpo/red.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg"
+    },
+    {
+      "name": "Композиция в красном кашпо — большая",
+      "price": 10500,
+      "price_type": "fixed",
+      "unit": "композиция",
+      "url": "https://cvetyvpotoke.ru/tovary/kompoziciya-v-krasnom-kashpo-bolshaya/",
+      "photo": "photos/kashpo/red.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg"
     }
   ]
 }
