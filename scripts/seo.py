@@ -11,28 +11,19 @@ VERIFY = """<meta name="google-site-verification" content="pwNPo0irzZs6RyNx6QLUy
 <meta name="msvalidate.01" content="897BCE7477D80BBE92DEA779E2B7F12D">"""
 
 
-def products(data, tree):
+def catalog_links(data, tree):
+    """The handbook lists different works. Each link points to a separate studio page."""
     items = {i['url']: i for i in data['items'] if i['id'] != 'portrait'}
     entries = []
     for link in tree.xpath('//article/a'):
         i = items[link.get('href')]
-        # A starting amount or a quotation is not a fixed purchase price.
         item = {'@type': 'WebPage', 'name': i['name'], 'url': i['url'],
                 'description': i['description'], 'image': urljoin(BASE, i['photo'])}
-        if i['price_type'] == 'fixed' and i['price_scope'] != 'series':
-            item['@type'] = 'Product'
-            item['offers'] = {
-                '@type': 'Offer', 'url': i['url'], 'price': i['price'],
-                'priceCurrency': data['currency'],
-                'priceSpecification': {
-                    '@type': 'UnitPriceSpecification', 'priceCurrency': data['currency'],
-                    'price': i['price'], 'unitText': i['unit']
-                }
-            }
         entries.append({'@type': 'ListItem', 'position': len(entries)+1, 'item': item})
     if len(entries) != len(items):
         raise ValueError('Catalog mismatch')
-    return {'@type': 'ItemList', 'itemListElement': entries}
+    return {'@type': 'ItemList', 'name': tree.xpath('string(//h1)'),
+            'numberOfItems': len(entries), 'itemListElement': entries}
 
 
 def faq(tree):
@@ -63,7 +54,7 @@ def generate(out, data):
         page = {'@type': 'WebPage', '@id': url+'#page', 'name': title,
                 'url': url, 'inLanguage': 'ru', 'isPartOf': {'@id': site['@id']}}
         if home:
-            page.update({'@type': 'CollectionPage', 'mainEntity': products(data, tree)})
+            page.update({'@type': 'CollectionPage', 'mainEntity': catalog_links(data, tree)})
         else:
             page['breadcrumb'] = {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'item': BASE, 'name': 'Каталог'},

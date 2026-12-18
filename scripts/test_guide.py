@@ -87,16 +87,39 @@ graph = json.loads(home.xpath('//script[@type="application/ld+json"]/text()')[0]
 cards = graph[1]['mainEntity']['itemListElement']
 catalog = {i['url']:i for i in json.loads((site/'catalog.json').read_text())['items'] if i['id']!='portrait'}
 assert {card['item']['url'] for card in cards} == set(catalog)
-for card in cards:
+assert graph[1]['@type'] == 'CollectionPage'
+listing = graph[1]['mainEntity']
+assert listing['@type'] == 'ItemList' and listing['numberOfItems'] == len(cards) == len(catalog)
+assert listing['name'] == home.xpath('string(//h1)')
+from catalog import price as display_price
+from urllib.parse import urlsplit, parse_qsl, urlencode
+visible_cards = home.xpath('//main//article')
+assert len(visible_cards) == len(cards)
+for pos, (card, visible) in enumerate(zip(cards, visible_cards), 1):
+    assert card['@type'] == 'ListItem' and card['position'] == pos
     obj = card['item']
     src = catalog[obj['url']]
-    if src['price_type'] == 'fixed' and src['price_scope'] != 'series':
-        assert obj['@type'] == 'Product' and obj['image'] and obj['name']
-        offer = obj['offers']
-        assert offer['price'] == src['price'] == offer['priceSpecification']['price'] > 0
-        assert offer['priceCurrency'] == offer['priceSpecification']['priceCurrency'] == 'RUB'
-    else:
-        assert obj['@type'] == 'WebPage' and 'offers' not in obj
+    assert obj['@type'] == 'WebPage' and 'offers' not in obj
+    assert obj['name'] == visible.xpath('string(.//h3)') == src['name']
+    assert obj['image'] == urljoin(BASE, visible.xpath('string(.//img/@src)'))
+    assert visible.xpath('string(.//strong)') == display_price(src)
+    assert obj['description'] == src['description']
+    target = urlsplit(visible.xpath('string(.//a/@href)'))
+    query = [(k,v) for k,v in parse_qsl(target.query) if not k.startswith('utm_')]
+    assert target._replace(query=urlencode(query)).geturl() == src['url'], target
+
+
+def check_catalog_types(node):
+    if isinstance(node, list):
+        for value in node:
+            check_catalog_types(value)
+    elif isinstance(node, dict):
+        assert node.get('@type') not in ('Product', 'Offer', 'AggregateOffer')
+        for value in node.values():
+            check_catalog_types(value)
+
+
+check_catalog_types(graph)
 
 from collections import Counter
 records = [json.loads(line) for line in (site/'knowledge.jsonl').read_text().splitlines()]
