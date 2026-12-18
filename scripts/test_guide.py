@@ -58,5 +58,42 @@ def locations(name):
     return [el.text for el in ET.parse(site/name).iter(images)]
 urls = locations('sitemap-images.xml')
 assert len(set(urls)) == len(urls) == health['distinct_images']
-assert urls == locations('sitemap.xml')
+assert not locations('sitemap.xml')
 assert all(flower['image'] in urls for flower in flowers)
+
+# Check both feeds, including the relationship between each page and its images.
+from urllib.parse import urljoin
+ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+def map_entries(filename):
+    root = ET.parse(site/filename).getroot()
+    assert root.tag == ns+'urlset'
+    rows = root.findall(ns+'url')
+    locs = [row.findtext(ns+'loc') for row in rows]
+    assert 0 < len(set(locs)) == len(rows) == len(root) <= 50000
+    assert all(url.startswith(BASE) and '#' not in url for url in locs)
+    return dict(zip(locs, rows))
+
+pages = map_entries('sitemap.xml')
+assert set(pages) == {BASE+('' if f.name=='index.html' else f.name) for f in site.glob('*.html')}
+for loc, node in map_entries('sitemap-images.xml').items():
+    assert loc in pages
+    doc = html.fromstring((site/(loc.removeprefix(BASE) or 'index.html')).read_text())
+    sources = {urljoin(BASE, src) for src in doc.xpath('//main//img/@src')}
+    refs = [ref.text for ref in node.iter(images)]
+    assert 1 <= len(refs) <= 1000 and set(refs) <= sources
+
+home = html.fromstring((site/'index.html').read_text())
+graph = json.loads(home.xpath('//script[@type="application/ld+json"]/text()')[0])['@graph']
+cards = graph[1]['mainEntity']['itemListElement']
+catalog = {i['url']:i for i in json.loads((site/'catalog.json').read_text())['items'] if i['id']!='portrait'}
+assert {card['item']['url'] for card in cards} == set(catalog)
+for card in cards:
+    obj = card['item']
+    src = catalog[obj['url']]
+    if src['price_type'] == 'fixed' and src['price_scope'] != 'series':
+        assert obj['@type'] == 'Product' and obj['image'] and obj['name']
+        offer = obj['offers']
+        assert offer['price'] == src['price'] == offer['priceSpecification']['price'] > 0
+        assert offer['priceCurrency'] == offer['priceSpecification']['priceCurrency'] == 'RUB'
+    else:
+        assert obj['@type'] == 'WebPage' and 'offers' not in obj

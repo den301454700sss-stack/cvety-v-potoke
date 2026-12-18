@@ -67,15 +67,11 @@ def audit(out, data):
                 group = ET.SubElement(images,'url')
                 ET.SubElement(group,'loc').text = loc
             seen.add(url)
-            for root in (group,node):
-                ET.SubElement(ET.SubElement(root,'{'+IMG+'}image'),'{'+IMG+'}loc').text = url
+            ET.SubElement(ET.SubElement(group,'{'+IMG+'}image'),'{'+IMG+'}loc').text = url
     if not seen:
         raise ValueError('Missing images')
     ET.indent(images)
     ET.ElementTree(images).write(out/'sitemap-images.xml',encoding='utf-8',xml_declaration=True)
-    ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
-    ET.indent(sitemap)
-    sitemap.write(out/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     with (out/'robots.txt').open('a') as f:
         f.write('Sitemap: '+BASE+'sitemap-images.xml\n')
     urls = sorted(remote)

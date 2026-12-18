@@ -16,15 +16,20 @@ def products(data, tree):
     entries = []
     for link in tree.xpath('//article/a'):
         i = items[link.get('href')]
-        product = {'@type': 'Product', 'name': i['name'], 'url': i['url'],
-                   'image': urljoin(BASE, i['photo'])}
-        if i['price_scope'] != 'series':
-            amount = {'@type': 'UnitPriceSpecification', 'priceCurrency': 'RUB',
-                      'unitText': i['unit']}
-            amount['minPrice' if i['price_type'] == 'from' else 'price'] = i['price']
-            product['offers'] = {'@type': 'Offer', 'url': i['url'],
-                                 'priceSpecification': amount}
-        entries.append({'@type': 'ListItem', 'position': len(entries)+1, 'item': product})
+        # A starting amount or a quotation is not a fixed purchase price.
+        item = {'@type': 'WebPage', 'name': i['name'], 'url': i['url'],
+                'description': i['description'], 'image': urljoin(BASE, i['photo'])}
+        if i['price_type'] == 'fixed' and i['price_scope'] != 'series':
+            item['@type'] = 'Product'
+            item['offers'] = {
+                '@type': 'Offer', 'url': i['url'], 'price': i['price'],
+                'priceCurrency': data['currency'],
+                'priceSpecification': {
+                    '@type': 'UnitPriceSpecification', 'priceCurrency': data['currency'],
+                    'price': i['price'], 'unitText': i['unit']
+                }
+            }
+        entries.append({'@type': 'ListItem', 'position': len(entries)+1, 'item': item})
     if len(entries) != len(items):
         raise ValueError('Catalog mismatch')
     return {'@type': 'ItemList', 'itemListElement': entries}
