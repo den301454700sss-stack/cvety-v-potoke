@@ -1,5 +1,7 @@
 """Validate generated pages, feeds and incremental notification behavior."""
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit, parse_qs, parse_qsl, urlencode
+from catalog import price as display_price
 import json
 from tempfile import TemporaryDirectory
 from shutil import copy
@@ -62,7 +64,6 @@ assert not locations('sitemap.xml')
 assert all(flower['image'] in urls for flower in flowers)
 
 # Check both feeds, including the relationship between each page and its images.
-from urllib.parse import urljoin
 ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 def map_entries(filename):
     root = ET.parse(site/filename).getroot()
@@ -91,8 +92,6 @@ assert graph[1]['@type'] == 'CollectionPage'
 listing = graph[1]['mainEntity']
 assert listing['@type'] == 'ItemList' and listing['numberOfItems'] == len(cards) == len(catalog)
 assert listing['name'] == home.xpath('string(//h1)')
-from catalog import price as display_price
-from urllib.parse import urlsplit, parse_qsl, urlencode
 visible_cards = home.xpath('//main//article')
 assert len(visible_cards) == len(cards)
 for pos, (card, visible) in enumerate(zip(cards, visible_cards), 1):
@@ -119,7 +118,12 @@ def check_catalog_types(node):
             check_catalog_types(value)
 
 
-check_catalog_types(graph)
+# Include any additional JSON-LD blocks or inline microdata introduced by templates.
+for payload in home.xpath('//script[@type="application/ld+json"]/text()'):
+    check_catalog_types(json.loads(payload))
+for types in home.xpath('//@itemtype | //@typeof'):
+    for kind in types.split():
+        assert kind.rsplit('/', 1)[-1].split(':')[-1] not in ('Product', 'Offer', 'AggregateOffer')
 
 from collections import Counter
 records = [json.loads(line) for line in (site/'knowledge.jsonl').read_text().splitlines()]
@@ -150,7 +154,6 @@ for scenario in json.loads((api/'gifts.json').read_text())['scenarios']:
     if scenario['subtotal_rub'] is None:
         assert gifts_schema['properties']['scenarios']['items']['properties']['subtotal_rub']['nullable']
 
-from urllib.parse import urlsplit, parse_qs
 for path in site.glob('*.html'):
     doc = html.fromstring(path.read_text())
     for target in ('builder','care','seasons'):
