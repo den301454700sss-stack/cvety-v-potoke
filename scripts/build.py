@@ -11,6 +11,7 @@ from guide import render
 from markdown.extensions import toc
 from lxml import html
 from catalog import price
+from editions import editions
 
 out = Path('_site')
 out.mkdir(exist_ok=True)
@@ -30,17 +31,20 @@ def page(filename, title, body):
 <link rel="stylesheet" href="style.css"></head>
 <body><header><a class="logo" href="index.html">✳ Цветы в потоке</a>
 <nav><a href="index.html">Каталог</a><a href="picker.html">Подбор подарка</a><a href="flowers.html">Энциклопедия</a><a href="api.html">API</a><a href="gifts.html">50 идей</a>
-<a href="delivery.html">Доставка</a><a href="FAQ.html">FAQ</a>
+<a href="delivery.html">Доставка</a><a href="districts.html">Районы</a><a href="calendar-2027.html">Календарь 2027</a><a href="FAQ.html">FAQ · 500</a>
 <a href="README.html">Справочник</a></nav></header>
 <main>{body}</main>
-<footer>Ростов-на-Дону · <a href="https://cvetyvpotoke.ru/">Сайт студии</a> ·
+<footer><a href="https://den301454700sss-stack.github.io/cvety-v-potoke/health.json">Состояние каталога</a> · Ростов-на-Дону · <a href="https://cvetyvpotoke.ru/">Сайт студии</a> ·
 <a href="catalog.json">Каталог в JSON</a> · <a href="knowledge.html">База знаний</a></footer></body></html>""")
 
 
+shutil.copy('scripts/search.js', out)
 for doc in Path('.').glob('*.md'):
     text = doc.read_text()
     content = markdown.markdown(text, extensions=['extra', 'toc'], extension_configs={'toc': {'slugify': markdown.extensions.toc.slugify_unicode}})
     content = re.sub(r'href="([\w-]+)\.md(?=["#])', r'href="\1.html', content)
+    if doc.stem == 'FAQ':
+        content += '<script defer src="search.js"></script>'
     banner = '' if doc.stem == 'catalog' else (
         f'<aside>В статьях приведены примеры расчётов. <a href="index.html">Цены каталога на {date}</a></aside>')
     page(doc.stem + '.html', text.splitlines()[0].lstrip('# '),
@@ -70,6 +74,7 @@ page('index.html', 'Каталог цветов и подарков в Рост�
 <p>Цены сверены {date}. Доставка рассчитывается отдельно. Наличие и состав уточняйте в студии.</p>
 {''.join(sections)}""")
 
+editions(data, page)
 render(out, data, page)
 for path in out.glob('*.html'):
     tree = html.fromstring(path.read_text())
@@ -80,3 +85,6 @@ for path in out.glob('*.html'):
 print(len(list(out.glob('*.html'))), 'pages built')
 
 generate(out, data)
+
+from review import audit
+audit(out, data)

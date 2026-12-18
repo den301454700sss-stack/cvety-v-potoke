@@ -38,7 +38,7 @@ def faq(tree):
             raise ValueError('Check FAQ structure')
         pairs.append({'@type': 'Question', 'name': re.sub(r'^\d+\.\s*', '', h.text_content()),
                       'acceptedAnswer': {'@type': 'Answer', 'text': answer.text_content()}})
-    if len(pairs) != 100:
+    if len(pairs) != 500 or len({p["name"].casefold() for p in pairs}) != 500:
         raise ValueError('Incomplete FAQ')
     return pairs
 

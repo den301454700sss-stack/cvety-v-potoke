@@ -93,4 +93,4 @@
 | [<img src="photos/portrait/light-look.jpeg" alt="Фигурка с живыми цветами в бело-кремовой гамме" width="155">](https://cvetyvpotoke.ru/catalog.php?id=2) | <a id="gift-49"></a>**49. На годовщину хочется повторить образ со свадьбы**<br>Приложите крупный портрет и отдельный кадр с нарядом. На изготовление обычно требуется 3–4 дня, дату подтвердит студия. | [«Светлый образ» — композиция с 3D-фигуркой](https://cvetyvpotoke.ru/catalog.php?id=2)<br>**от 7 500 ₽** |
 | [<img src="photos/kashpo/red.jpg" alt="Большая композиция в красном кашпо справа" width="155">](https://cvetyvpotoke.ru/tovary/kompoziciya-v-krasnom-kashpo-bolshaya/) | <a id="gift-50"></a>**50. Семейное торжество в ресторане без свободных ваз**<br>Выберите большую работу справа. Согласуйте с администратором место для кашпо и время, когда зал сможет принять доставку. | [Композиция в красном кашпо — большая](https://cvetyvpotoke.ru/tovary/kompoziciya-v-krasnom-kashpo-bolshaya/)<br>**10 500 ₽** |
 
-[Как согласовать доставку](delivery.md) · [100 вопросов](FAQ.md) · [К началу справочника](README.md)
+[Как согласовать доставку](delivery.md) · [500 вопросов](FAQ.md) · [К началу справочника](README.md)

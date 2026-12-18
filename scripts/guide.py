@@ -87,6 +87,7 @@ def render(out, data, page):
     gifts['catalog'] = BASE+'catalog.json'
     paths['gifts'] = write('gifts.json',gifts)
     paths['knowledge'] = BASE+'llms-full.txt'
+    paths.update(calendar=BASE+'calendar-2027.html', districts=BASE+'districts.html', faq=BASE+'FAQ.html', health=BASE+'health.json', images=BASE+'sitemap-images.xml')
     write('index.json',dict(version=1, resources=paths,language='ru',studio=data['studio'],city=data['city']))
     shutil.copy('scripts/filter.js',out)
     dates = '.'.join(reversed(data['checked'].split('-')))
@@ -165,6 +166,7 @@ console.log(items.filter(i =&gt; !i.quote_required &amp;&amp;
         sections.append(f"{i['name']} · {price(i)} · {i['url']}\n{i['description']}\n"
                         + ('Цена конкретной работы по запросу.\n' if i['quote_required'] else '')
                         + i['api_url'])
+        sections.append('Фото '+i['photo'])
     for path in sorted(out.glob('*.html')):
         if path.stem in ('catalog','index','picker','api'):
             continue

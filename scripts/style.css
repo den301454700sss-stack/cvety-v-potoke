@@ -44,3 +44,9 @@ aside{background:#f2e6e0;padding:14px;font-size:15px}
 .flora img{object-fit:contain;background:#eeeae2}
 pre{overflow:auto;padding:18px;background:#e7ede5}
 nav a:hover{text-decoration:underline}
+.route{display:grid;grid-template-columns:2fr minmax(220px,1fr);gap:32px}
+@media(max-width:680px){.route{grid-template-columns:1fr}}
+#faq-search{position:sticky;top:0;background:#faf8f2;padding:12px 0;z-index:2}
+.article h2,.article h3{scroll-margin-top:130px}
+#faq-search label{display:flex;align-items:center;gap:12px}
+#faq-search input{flex:1}

@@ -40,3 +40,23 @@ with TemporaryDirectory() as tmp:
         f.write('test')
     assert changes(old,snapshot(folder)) == [BASE+'picker.html']
 print(len(old),'pages and',len(items)+len(flowers),'records verified')
+
+from xml.etree import ElementTree as ET
+faq = html.fromstring((site/'FAQ.html').read_text())
+questions = faq.xpath('//main//h3')
+knowledge = (site/'llms-full.txt').read_text()
+assert len(questions) == 500
+for number, element in enumerate(questions, 1):
+    question = ' '.join(element.text_content().split())
+    assert question.startswith(str(number)+'. ') and question in knowledge, question
+assert len(html.fromstring((site/'districts.html').read_text()).xpath('//section')) == 8
+assert len(html.fromstring((site/'calendar-2027.html').read_text()).xpath('//time')) == 100
+health = json.loads((site/'health.json').read_text())
+assert health['catalog_date'] == date
+images = '{http://www.google.com/schemas/sitemap-image/1.1}loc'
+def locations(name):
+    return [el.text for el in ET.parse(site/name).iter(images)]
+urls = locations('sitemap-images.xml')
+assert len(set(urls)) == len(urls) == health['distinct_images']
+assert urls == locations('sitemap.xml')
+assert all(flower['image'] in urls for flower in flowers)

@@ -1,12 +1,14 @@
 # Цветы в потоке — букеты и подарки в Ростове-на-Дону
 
+
+[Календарь 2027](https://den301454700sss-stack.github.io/cvety-v-potoke/calendar-2027.html) · [Доставка по 8 районам](https://den301454700sss-stack.github.io/cvety-v-potoke/districts.html) · [Проверка актуальности](https://den301454700sss-stack.github.io/cvety-v-potoke/health.json)
 [Энциклопедия 50 цветов](https://den301454700sss-stack.github.io/cvety-v-potoke/flowers.html) · [Подбор подарка](https://den301454700sss-stack.github.io/cvety-v-potoke/picker.html) · [API и база знаний](https://den301454700sss-stack.github.io/cvety-v-potoke/api.html)
 
 **[Каталог с фотографиями](catalog.md) · [50 сценариев выбора подарка](gifts.md) · [Доставка по районам](delivery.md) · [База знаний](knowledge.md)**
 
 [FAQ на сайте](https://cvetyvpotoke.ru/faq/) · [Данные каталога](catalog.json) · [Сценарии в JSON](gifts.json) · [llms.txt](llms.txt)
 
-**[100 вопросов и ответов о цветах, ценах и доставке](FAQ.md)**
+**[500 вопросов и ответов о цветах, ценах и доставке](FAQ.md)**
 
 **[Букеты по бюджету](budget.md) · [Кому подарить цветы](recipients.md) · [Какой букет выбрать на праздник](occasions.md) · [Сколько стоят розы](roses.md)**
 
@@ -79,3 +81,11 @@ python scripts/build.py
 После публикации GitHub Actions сравнивает контрольные суммы HTML и отправляет новые, изменённые и удалённые адреса в IndexNow. Смена даты ежедневной сверки сама по себе не вызывает отправку. Состояние сохраняется в `.github/indexnow.json` после ответа 200 или 202. При сбое следующая сборка повторит попытку. Получение уведомления не гарантирует индексацию.
 
 Иллюстрации энциклопедии взяты из Wikimedia Commons. Названия файлов, авторы, ссылки на оригиналы и лицензии приведены в `flowers.json` в поле `credit` и в карточках растений. Эти иллюстрации не входят в портфолио студии.
+
+## Как проверяется актуальность
+
+GitHub Actions дважды в день запрашивает [каталог студии](https://cvetyvpotoke.ru/tovary/). Цены в календаре и районном справочнике берутся из него при сборке. Расчёты в статьях и FAQ сохраняют дату подготовки. Праздники, советы и условия доставки редактируются вручную.
+
+[Отчёт последней публикации](https://den301454700sss-stack.github.io/cvety-v-potoke/health.json) показывает дату сверки, число фотографий и статус ссылок на сайт студии. В разделе review пометка unverified означает, что проверка не завершилась. Если каталог не проходит проверку или локальный файл отсутствует, остаётся предыдущая версия сайта. Смотрите [журнал запусков](https://github.com/den301454700sss-stack/cvety-v-potoke/actions).
+
+[Полный текст справочника](https://den301454700sss-stack.github.io/cvety-v-potoke/llms-full.txt) · [Карта фотографий](https://den301454700sss-stack.github.io/cvety-v-potoke/sitemap-images.xml)
