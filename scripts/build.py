@@ -1,0 +1,77 @@
+"""Render the public handbook with project-relative links."""
+import json
+import re
+import shutil
+from html import escape
+from pathlib import Path
+
+import markdown
+from markdown.extensions import toc
+from lxml import html
+from catalog import price
+
+out = Path('_site')
+out.mkdir(exist_ok=True)
+shutil.copytree('photos', out / 'photos', dirs_exist_ok=True)
+for path in ('llms.txt', 'catalog.json', 'gifts.json', 'scripts/style.css'):
+    shutil.copy(path, out)
+
+data = json.loads(Path('catalog.json').read_text())
+date = '.'.join(reversed(data['checked'].split('-')))
+
+
+def page(filename, title, body):
+    (out / filename).write_text(f"""<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · Цветы в потоке</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><header><a class="logo" href="index.html">✳ Цветы в потоке</a>
+<nav><a href="index.html">Каталог</a><a href="gifts.html">50 идей</a>
+<a href="delivery.html">Доставка</a><a href="FAQ.html">FAQ</a>
+<a href="README.html">Справочник</a></nav></header>
+<main>{body}</main>
+<footer>Ростов-на-Дону · <a href="https://cvetyvpotoke.ru/">Сайт студии</a> ·
+<a href="catalog.json">Каталог в JSON</a> · <a href="knowledge.html">База знаний</a></footer></body></html>""")
+
+
+for doc in Path('.').glob('*.md'):
+    text = doc.read_text()
+    content = markdown.markdown(text, extensions=['extra', 'toc'], extension_configs={'toc': {'slugify': markdown.extensions.toc.slugify_unicode}})
+    content = re.sub(r'href="([\w-]+)\.md(?=["#])', r'href="\1.html', content)
+    banner = '' if doc.stem == 'catalog' else (
+        f'<aside>В статьях приведены примеры расчётов. <a href="index.html">Цены каталога на {date}</a></aside>')
+    page(doc.stem + '.html', text.splitlines()[0].lstrip('# '),
+         '<div class="article">' + banner + content + '</div>')
+
+groups = {}
+for item in data['items']:
+    if item['id'] == 'portrait':
+        continue
+    name, link, img = (escape(item[k]) for k in ('name', 'url', 'photo'))
+    note = 'Ориентир для серии. Стоимость этой работы уточните.' if item['id'] == 'cat-green' else ''
+    groups.setdefault(item['category'], []).append(f"""
+    <article><a href="{link}"><img loading="lazy" src="{img}" alt="{escape(item['description'])}">
+    <h3>{name}</h3></a><strong>{price(item)}</strong><small>{note}</small></article>""")
+
+menu, sections = [], []
+for n, (cat, cards) in enumerate(groups.items()):
+    menu.append(f'<a href="#c{n}">{escape(cat)}</a>')
+    sections.append(f'<section id="c{n}"><h2>{escape(cat)}</h2><div class="grid">{"".join(cards)}</div></section>')
+page('index.html', 'Каталог цветов и подарков в Ростове-на-Дону', f"""
+<div class="intro"><div><small>РОСТОВ-НА-ДОНУ　 /　 {date}</small>
+<h1>Цветы и подарки</h1>
+<p>Сравните букеты, выберите цветы поштучно или найдите композицию для особого случая.</p>
+<a href="gifts.html">Подобрать подарок по случаю →</a></div>
+<img alt="Розовые гортензии в букете" src="photos/7061.jpg"></div>
+<nav class="menu">{''.join(menu)}</nav>
+<p>Цены сверены {date}. Доставка рассчитывается отдельно. Наличие и состав уточняйте в студии.</p>
+{''.join(sections)}""")
+
+for path in out.glob('*.html'):
+    tree = html.fromstring(path.read_text())
+    for url in tree.xpath('//@href | //@src'):
+        target = url.split('#')[0]
+        if target and ':' not in target and not (out / target).is_file():
+            raise ValueError(f'Broken link in {path}: {target}')
+print(len(list(out.glob('*.html'))), 'pages built')

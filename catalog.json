@@ -28,7 +28,9 @@
         1,
         30
       ],
-      "preorder": true
+      "preorder": true,
+      "source_id": "cvp-pink-hydrangeas-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_7061.jpg"
     },
     {
       "name": "Кремовый букет с лилией",
@@ -52,7 +54,9 @@
       "scenario_ids": [
         2
       ],
-      "preorder": true
+      "preorder": true,
+      "source_id": "cvp-cream-lily-7521-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_7521.jpg"
     },
     {
       "name": "Кремово-розовый букет с каллами",
@@ -77,10 +81,12 @@
         21,
         37
       ],
-      "preorder": true
+      "preorder": true,
+      "source_id": "cvp-pink-callas-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_7547.jpg"
     },
     {
-      "name": "Канделайт",
+      "name": "Розы «Канделайт»",
       "price": 350,
       "price_type": "from",
       "unit": "стебель",
@@ -102,10 +108,12 @@
         14,
         23,
         46
-      ]
+      ],
+      "source_id": "cvp-rose-candlelight-unit-3626-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_3626.webp"
     },
     {
-      "name": "Охара",
+      "name": "Розы «Охара»",
       "price": 400,
       "price_type": "from",
       "unit": "стебель",
@@ -127,7 +135,9 @@
         4,
         28,
         48
-      ]
+      ],
+      "source_id": "cvp-rose-ohara-unit-6414-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_6414_2.webp"
     },
     {
       "name": "Новогодняя композиция «Овечка»",
@@ -165,7 +175,9 @@
         42,
         43,
         44
-      ]
+      ],
+      "source_id": "cvp-ovechka-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_9199.jpg"
     },
     {
       "name": "Композиция с 3D-фигуркой по фото",
@@ -184,7 +196,7 @@
       "composition_width_cm": 25,
       "variants": [
         {
-          "name": "Нежность в цветах",
+          "name": "Нежность в цветах — композиция с фигуркой",
           "price": 7500,
           "price_type": "from",
           "url": "https://cvetyvpotoke.ru/catalog.php?id=1",
@@ -193,7 +205,7 @@
           "photo_source": "https://cvetyvpotoke.ru/assets/tenderness-in-flowers.jpeg"
         },
         {
-          "name": "Светлый образ",
+          "name": "Светлый образ — композиция с фигуркой",
           "price": 7500,
           "price_type": "from",
           "url": "https://cvetyvpotoke.ru/catalog.php?id=2",
@@ -202,7 +214,7 @@
           "photo_source": "https://cvetyvpotoke.ru/assets/light-look.jpeg"
         },
         {
-          "name": "Яркая история",
+          "name": "Яркая история — композиция с фигуркой",
           "price": 7500,
           "price_type": "from",
           "url": "https://cvetyvpotoke.ru/catalog.php?id=3",
@@ -211,7 +223,7 @@
           "photo_source": "https://cvetyvpotoke.ru/assets/bright-story.jpeg"
         },
         {
-          "name": "Тёплые объятия",
+          "name": "Тёплые объятия — композиция с фигуркой",
           "price": 7500,
           "price_type": "from",
           "url": "https://cvetyvpotoke.ru/catalog.php?id=4",
@@ -264,7 +276,9 @@
         3,
         25,
         34
-      ]
+      ],
+      "source_id": "cvp-white-bouquet-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_9064.jpg"
     },
     {
       "name": "Гортензия — одна шапочка",
@@ -288,7 +302,9 @@
       "scenario_ids": [
         15,
         36
-      ]
+      ],
+      "source_id": "cvp-hydrangea-unit-0828-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_0828.webp"
     },
     {
       "name": "Красно-персиковый букет",
@@ -311,7 +327,9 @@
       "dimensions_cm": null,
       "scenario_ids": [
         35
-      ]
+      ],
+      "source_id": "cvp-red-peach-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_7691.jpg"
     },
     {
       "name": "Кремовый букет с лилией и персиковыми акцентами",
@@ -334,7 +352,9 @@
       "dimensions_cm": null,
       "scenario_ids": [
         6
-      ]
+      ],
+      "source_id": "cvp-cream-peach-lily-6832-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_6832.jpg"
     },
     {
       "name": "Коралловые пионы",
@@ -358,7 +378,9 @@
       "scenario_ids": [
         18,
         47
-      ]
+      ],
+      "source_id": "cvp-peony-coral-unit-3084-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_3084.webp"
     },
     {
       "name": "Пионы «Сара Бернар»",
@@ -382,7 +404,9 @@
       "scenario_ids": [
         7,
         39
-      ]
+      ],
+      "source_id": "cvp-peony-sarah-bernhardt-unit-8204-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_8204.webp"
     },
     {
       "name": "Розово-белый букет — большой",
@@ -405,7 +429,9 @@
       "dimensions_cm": null,
       "scenario_ids": [
         8
-      ]
+      ],
+      "source_id": "cvp-pink-white-large-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg"
     },
     {
       "name": "Розово-белый букет — малый",
@@ -429,7 +455,9 @@
       "scenario_ids": [
         16,
         38
-      ]
+      ],
+      "source_id": "cvp-pink-white-small-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg"
     },
     {
       "name": "Цветочная композиция «Розовый котик»",
@@ -453,7 +481,9 @@
       "scenario_ids": [
         11,
         13
-      ]
+      ],
+      "source_id": "cvp-pink-cat-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/assets/children-pink-cat-20261108.jpg"
     },
     {
       "name": "Бело-зелёная композиция в кашпо-котике",
@@ -476,7 +506,9 @@
       "dimensions_cm": null,
       "scenario_ids": [
         12
-      ]
+      ],
+      "source_id": "cvp-white-green-cat-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/assets/children-white-green-cat-20261114.jpg"
     },
     {
       "name": "Композиция в оранжевом кашпо",
@@ -500,7 +532,9 @@
       "scenario_ids": [
         26,
         33
-      ]
+      ],
+      "source_id": "cvp-kashpo-orange-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/assets/kashpo-orange-20261108.jpg"
     },
     {
       "name": "Композиция в розовом кашпо",
@@ -523,7 +557,9 @@
       "dimensions_cm": null,
       "scenario_ids": [
         31
-      ]
+      ],
+      "source_id": "cvp-kashpo-pink-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/assets/kashpo-pink-20261108.jpg"
     },
     {
       "name": "Композиция в сером кашпо",
@@ -547,7 +583,9 @@
       "scenario_ids": [
         22,
         32
-      ]
+      ],
+      "source_id": "cvp-kashpo-gray-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/assets/kashpo-gray-20261108.jpg"
     },
     {
       "name": "Композиция в красном кашпо — малая",
@@ -572,7 +610,9 @@
         10,
         24,
         45
-      ]
+      ],
+      "source_id": "cvp-red-pot-small-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg"
     },
     {
       "name": "Композиция в красном кашпо — большая",
@@ -596,7 +636,9 @@
       "scenario_ids": [
         27,
         50
-      ]
+      ],
+      "source_id": "cvp-red-pot-large-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_8581.jpg"
     },
     {
       "name": "Цветочная композиция PADEL",
@@ -620,10 +662,12 @@
       "scenario_ids": [
         19,
         40
-      ]
+      ],
+      "source_id": "cvp-padel-20261203",
+      "source_photo": "https://cvetyvpotoke.ru/tovary/images/IMG_7032.jpg"
     },
     {
-      "name": "«Нежность в цветах» — композиция с 3D-фигуркой",
+      "name": "Нежность в цветах — композиция с фигуркой",
       "price": 7500,
       "price_type": "from",
       "unit": "композиция",
@@ -650,10 +694,12 @@
       },
       "scenario_ids": [
         5
-      ]
+      ],
+      "source_id": "cvp-figure-1",
+      "source_photo": "https://cvetyvpotoke.ru/assets/tenderness-in-flowers.jpeg"
     },
     {
-      "name": "«Светлый образ» — композиция с 3D-фигуркой",
+      "name": "Светлый образ — композиция с фигуркой",
       "price": 7500,
       "price_type": "from",
       "unit": "композиция",
@@ -681,10 +727,12 @@
       "scenario_ids": [
         20,
         49
-      ]
+      ],
+      "source_id": "cvp-figure-2",
+      "source_photo": "https://cvetyvpotoke.ru/assets/light-look.jpeg"
     },
     {
-      "name": "«Яркая история» — композиция с 3D-фигуркой",
+      "name": "Яркая история — композиция с фигуркой",
       "price": 7500,
       "price_type": "from",
       "unit": "композиция",
@@ -711,10 +759,12 @@
       },
       "scenario_ids": [
         17
-      ]
+      ],
+      "source_id": "cvp-figure-3",
+      "source_photo": "https://cvetyvpotoke.ru/assets/bright-story.jpeg"
     },
     {
-      "name": "«Тёплые объятия» — композиция с 3D-фигуркой",
+      "name": "Тёплые объятия — композиция с фигуркой",
       "price": 7500,
       "price_type": "from",
       "unit": "композиция",
@@ -741,7 +791,9 @@
       },
       "scenario_ids": [
         9
-      ]
+      ],
+      "source_id": "cvp-figure-4",
+      "source_photo": "https://cvetyvpotoke.ru/assets/for-mom.jpeg"
     }
   ],
   "source": "https://cvetyvpotoke.ru/tovary/",
