@@ -13,6 +13,7 @@ from lxml import html
 from catalog import price
 from editions import editions
 from studio import export
+from garden import garden, track
 
 out = Path('_site')
 out.mkdir(exist_ok=True)
@@ -31,7 +32,7 @@ def page(filename, title, body):
 <title>{escape(title)} · Цветы в потоке</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"></head>
 <body><header><a class="logo" href="index.html">✳ Цветы в потоке</a>
-<nav><a href="index.html">Каталог</a><a href="calculator.html">Калькулятор</a><a href="meanings.html">Язык цветов</a><a href="greetings.html">Открытки</a><a href="picker.html">Подбор подарка</a><a href="flowers.html">Энциклопедия</a><a href="api.html">API</a><a href="gifts.html">50 идей</a>
+<nav><a href="index.html">Каталог</a><a href="builder.html">Конструктор</a><a href="care.html">Уход</a><a href="seasons.html">Сезоны</a><a href="calculator.html">Калькулятор</a><a href="meanings.html">Язык цветов</a><a href="greetings.html">Открытки</a><a href="picker.html">Подбор подарка</a><a href="flowers.html">Энциклопедия</a><a href="api.html">API</a><a href="gifts.html">50 идей</a>
 <a href="delivery.html">Доставка</a><a href="districts.html">Районы</a><a href="calendar-2027.html">Календарь 2027</a><a href="FAQ.html">FAQ · 500</a>
 <a href="README.html">Справочник</a></nav></header>
 <main>{body}</main>
@@ -71,7 +72,7 @@ page('index.html', 'Каталог цветов и подарков в Рост�
 <div class="intro"><div><small>РОСТОВ-НА-ДОНУ　 /　 {date}</small>
 <h1>Цветы и подарки</h1>
 <p>Сравните букеты, выберите цветы поштучно или найдите композицию для особого случая.</p>
-<a href="picker.html">Подобрать подарок по случаю →</a></div>
+<a href="picker.html">Подобрать подарок по случаю →</a><p><a href="builder.html">Собрать свой букет →</a></p></div>
 <img alt="Розовые гортензии в букете" src="photos/7061.jpg"></div>
 <nav class="menu">{''.join(menu)}</nav>
 <p>Цены сверены {date}. Доставка рассчитывается отдельно. Наличие и состав уточняйте в студии.</p>
@@ -80,6 +81,7 @@ page('index.html', 'Каталог цветов и подарков в Рост�
 editions(data, page)
 render(out, data, page)
 export(out)
+garden(out, data, page, date)
 for path in out.glob('*.html'):
     tree = html.fromstring(path.read_text())
     for url in tree.xpath('//@href | //@src'):
@@ -92,3 +94,5 @@ generate(out, data)
 
 from review import audit
 audit(out, data)
+
+track(out)

@@ -44,7 +44,7 @@ def studio(out, items, flowers, page, write, paths, dates):
     <small>Пустые поля не входят в сумму. Введите согласованные с флористом расходы. Цены сверены {dates}. Наличие, сочетание цветов и итог уточните в студии.</small>
     <p><button type="reset">Очистить</button> <a href="delivery.html">Условия доставки</a></p>
     <a href="https://t.me/cvetyvpotoke">Обсудить состав с флористом ↗</a></div></form>
-    <p><a href="meanings.html">Что означают цветы?</a> · <a href="greetings.html">Подписать открытку</a></p>
+    <p><a href="meanings.html">Что означают цветы?</a> · <a href="builder.html">Собрать букет и написать флористу</a> · <a href="greetings.html">Подписать открытку</a></p>
     <script defer src="studio.js"></script>""")
 
     groups = {}

@@ -126,3 +126,24 @@ gifts_schema = spec['paths']['/api/v1/gifts.json']['get']['responses']['200']['c
 for scenario in json.loads((api/'gifts.json').read_text())['scenarios']:
     if scenario['subtotal_rub'] is None:
         assert gifts_schema['properties']['scenarios']['items']['properties']['subtotal_rub']['nullable']
+
+from urllib.parse import urlsplit, parse_qs
+for path in site.glob('*.html'):
+    doc = html.fromstring(path.read_text())
+    for target in ('builder','care','seasons'):
+        assert target+'.html' in doc.xpath('//header//a/@href')
+    links = doc.xpath('//a[starts-with(@href,"https://cvetyvpotoke.ru/")]/@href')
+    assert links
+    for link in links:
+        tags = parse_qs(urlsplit(link).query)
+        assert tags['utm_content'] == [path.stem.lower()]
+        assert tags['utm_source'] == ['github'] and tags['utm_campaign'] == ['cvety_guide']
+    assert 'utm_' not in doc.xpath('string(//link[@rel="canonical"]/@href)')
+care = html.fromstring((site/'care.html').read_text())
+assert set(care.xpath('//article/@id')) == {x['id'] for x in flowers}
+seasons = html.fromstring((site/'seasons.html').read_text())
+assert len(seasons.xpath('//section')) == 12
+assert {f"care.html#{x['id']}" for x in flowers} <= set(seasons.xpath('//main//a/@href'))
+builder = html.fromstring((site/'builder.html').read_text())
+assert builder.xpath('//input/@data-cost') == calc.xpath('//input/@data-cost')
+assert builder.xpath('//input/@data-mode') == calc.xpath('//input/@data-mode')

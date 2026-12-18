@@ -1,5 +1,7 @@
 # Цветы в потоке — букеты и подарки в Ростове-на-Дону
 
+[Собрать букет](https://den301454700sss-stack.github.io/cvety-v-potoke/builder.html) · [Уход за 50 видами цветов](https://den301454700sss-stack.github.io/cvety-v-potoke/care.html) · [Цветы по месяцам](https://den301454700sss-stack.github.io/cvety-v-potoke/seasons.html)
+
 [Калькулятор букета](https://den301454700sss-stack.github.io/cvety-v-potoke/calculator.html) · [Язык цветов](https://den301454700sss-stack.github.io/cvety-v-potoke/meanings.html) · [200 открыток](https://den301454700sss-stack.github.io/cvety-v-potoke/greetings.html) · [OpenAPI](https://den301454700sss-stack.github.io/cvety-v-potoke/openapi.json) · [JSONL](https://den301454700sss-stack.github.io/cvety-v-potoke/knowledge.jsonl) · [AGENTS.md](https://den301454700sss-stack.github.io/cvety-v-potoke/AGENTS.md)
 
 

@@ -132,7 +132,7 @@ def render(out, data, page):
         <img loading="lazy" src="{esc(x['image'].removeprefix(BASE))}" alt="{esc(x['name'])}">
         <details><summary>Об иллюстрации</summary><small><a href="{esc(c['source'])}">{esc(c['file'])}</a> · {esc(c['author'])} · {license} · Wikimedia Commons</small></details>
         <h2>{esc(x['name'])}</h2><small><i>{esc(x['latin'])}</i> · {esc(x['season'])}</small>
-        <p>{esc(x['choice'])}</p><p><strong>Уход.</strong> {esc(x['care'])}</p>{links}</article>""")
+        <p>{esc(x['choice'])}</p><p><strong>Уход.</strong> {esc(x['care'])}</p>{links}<p><a href="care.html#{x['id']}">Подробнее об уходе →</a></p></article>""")
     page('flowers.html','Энциклопедия 50 цветов для букета',f"""
     <div class="lead"><small>СПРАВОЧНИК ФЛОРИСТА　 /　 50 ЦВЕТОВ</small><h1>От альстромерии до эустомы</h1>
     <p>Как узнать цветок, кому его подарить и как продлить его жизнь в вазе. Сезоны указаны ориентировочно для цветения или срезки. Доступность сортов и поставки в Ростов меняются.</p>
