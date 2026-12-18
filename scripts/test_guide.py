@@ -147,3 +147,8 @@ assert {f"care.html#{x['id']}" for x in flowers} <= set(seasons.xpath('//main//a
 builder = html.fromstring((site/'builder.html').read_text())
 assert builder.xpath('//input/@data-cost') == calc.xpath('//input/@data-cost')
 assert builder.xpath('//input/@data-mode') == calc.xpath('//input/@data-mode')
+
+index = ET.parse(site/'sitemap-index.xml').getroot()
+assert index.tag == ns+'sitemapindex'
+assert [x.findtext(ns+'loc') for x in index.findall(ns+'sitemap')] == [
+    BASE+'sitemap.xml', BASE+'sitemap-images.xml']

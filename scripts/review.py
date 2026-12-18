@@ -72,6 +72,12 @@ def audit(out, data):
         raise ValueError('Missing images')
     ET.indent(images)
     ET.ElementTree(images).write(out/'sitemap-images.xml',encoding='utf-8',xml_declaration=True)
+    # Keep the original feeds available for their existing subscribers.
+    index = ET.Element('sitemapindex', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for feed in ('sitemap.xml', 'sitemap-images.xml'):
+        ET.SubElement(ET.SubElement(index, 'sitemap'), 'loc').text = BASE + feed
+    ET.indent(index)
+    ET.ElementTree(index).write(out/'sitemap-index.xml', encoding='utf-8', xml_declaration=True)
     with (out/'robots.txt').open('a') as f:
         f.write('Sitemap: '+BASE+'sitemap-images.xml\n')
     urls = sorted(remote)
