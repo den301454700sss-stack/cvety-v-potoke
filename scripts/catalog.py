@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urljoin
-from urllib.request import urlopen
+import subprocess
 from zoneinfo import ZoneInfo
 
 from lxml import html
@@ -106,10 +106,10 @@ def table(data):
 
 if __name__ == '__main__':
     data = json.loads(CAT.read_text())
-    with urlopen(SOURCE, timeout=30) as response:
-        if response.url != SOURCE:
-            raise ValueError('Unexpected redirect')
-        update(data, response.read(3000001).decode())
+    raw = subprocess.check_output([
+        'curl', '-4', '--fail', '--silent', '--show-error', '--max-time', '25',
+        '--max-filesize', '3000000', SOURCE])
+    update(data, raw.decode())
     data['checked'] = datetime.now(ZoneInfo('Europe/Moscow')).date().isoformat()
     CAT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     Path('catalog.md').write_text(table(data))
