@@ -77,3 +77,7 @@ def generate(out, data):
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(out/'sitemap.xml', encoding='utf-8', xml_declaration=True)
     (out/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+
+    # Public ownership file scoped to the project path for IndexNow submissions.
+    key = '4065b471af83a3c67642a245615ab8a0'
+    (out / (key + '.txt')).write_text(key, encoding='utf-8')
