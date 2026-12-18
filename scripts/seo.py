@@ -73,6 +73,9 @@ def generate(out, data):
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(out/'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    # Use the same canonical URLs for a plain-text sitemap, independent of XML parsing.
+    urls = sitemap.findall('url/loc')
+    (out / 'sitemap.txt').write_text(''.join(f'{loc.text}\n' for loc in urls), encoding='utf-8')
     (out/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 
     # Public ownership file scoped to the project path for IndexNow submissions.

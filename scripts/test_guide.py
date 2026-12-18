@@ -76,6 +76,9 @@ def map_entries(filename):
     return dict(zip(locs, rows))
 
 pages = map_entries('sitemap.xml')
+text_urls = (site / 'sitemap.txt').read_text(encoding='utf-8').splitlines()
+assert text_urls == list(pages), 'Text and XML sitemaps differ'
+assert all(not any(char.isspace() for char in url) for url in text_urls)
 assert set(pages) == {BASE+('' if f.name=='index.html' else f.name) for f in site.glob('*.html')}
 for loc, node in map_entries('sitemap-images.xml').items():
     assert loc in pages
