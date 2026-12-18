@@ -200,7 +200,7 @@ def specification():
     endpoint('/api/v1/greetings.json','listGreetings','Тексты открыток по темам',array(ref('Greeting')))
     endpoint('/api/v1/gifts.json','listGifts','Примеры расчётов на дату checked',
              obj(currency=string,checked=day,delivery_included=boolean,catalog=url,
-                 scenarios=array(obj(id=number,title=string,advice=string,item_id=string,quantity=number,subtotal_rub=number))))
+                 scenarios=array(obj(id=number,title=string,advice=string,item_id=string,quantity=number,subtotal_rub=dict(number,nullable=True,description="При расчёте по запросу сумма отсутствует")))))
     endpoint('/health.json','getHealth','Последняя проверка ссылок',
              obj(checked_at=string,catalog_date=day,pages=number,distinct_images=number,review={'type':'object'}))
     endpoint('/knowledge.jsonl','readKnowledge','UTF-8, по одному объекту Record на строку',

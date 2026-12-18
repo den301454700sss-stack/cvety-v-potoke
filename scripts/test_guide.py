@@ -122,3 +122,7 @@ for path, methods in spec['paths'].items():
     key = items[0]['id'] if '/items/' in path else flowers[0]['id']
     assert (site/path.lstrip('/').replace('{id}',key)).is_file()
 print(len(records),'records,',len(spec['paths']),'read-only endpoints')
+gifts_schema = spec['paths']['/api/v1/gifts.json']['get']['responses']['200']['content']['application/json']['schema']
+for scenario in json.loads((api/'gifts.json').read_text())['scenarios']:
+    if scenario['subtotal_rub'] is None:
+        assert gifts_schema['properties']['scenarios']['items']['properties']['subtotal_rub']['nullable']
