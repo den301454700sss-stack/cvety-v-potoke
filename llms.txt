@@ -36,3 +36,12 @@
 - [Доставка по районам](https://den301454700sss-stack.github.io/cvety-v-potoke/districts.html)
 - [Дата проверки и состояние ссылок](https://den301454700sss-stack.github.io/cvety-v-potoke/health.json)
 - [Карта изображений](https://den301454700sss-stack.github.io/cvety-v-potoke/sitemap-images.xml)
+
+## Инструменты и данные
+
+- [Калькулятор букета](https://den301454700sss-stack.github.io/cvety-v-potoke/calculator.html)
+- [Язык цветов](https://den301454700sss-stack.github.io/cvety-v-potoke/meanings.html)
+- [200 открыток](https://den301454700sss-stack.github.io/cvety-v-potoke/greetings.html)
+- [OpenAPI](https://den301454700sss-stack.github.io/cvety-v-potoke/openapi.json)
+- [JSONL](https://den301454700sss-stack.github.io/cvety-v-potoke/knowledge.jsonl)
+- [AGENTS.md](https://den301454700sss-stack.github.io/cvety-v-potoke/AGENTS.md)

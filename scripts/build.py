@@ -12,6 +12,7 @@ from markdown.extensions import toc
 from lxml import html
 from catalog import price
 from editions import editions
+from studio import export
 
 out = Path('_site')
 out.mkdir(exist_ok=True)
@@ -28,9 +29,9 @@ def page(filename, title, body):
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Цветы в потоке</title>
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"></head>
 <body><header><a class="logo" href="index.html">✳ Цветы в потоке</a>
-<nav><a href="index.html">Каталог</a><a href="picker.html">Подбор подарка</a><a href="flowers.html">Энциклопедия</a><a href="api.html">API</a><a href="gifts.html">50 идей</a>
+<nav><a href="index.html">Каталог</a><a href="calculator.html">Калькулятор</a><a href="meanings.html">Язык цветов</a><a href="greetings.html">Открытки</a><a href="picker.html">Подбор подарка</a><a href="flowers.html">Энциклопедия</a><a href="api.html">API</a><a href="gifts.html">50 идей</a>
 <a href="delivery.html">Доставка</a><a href="districts.html">Районы</a><a href="calendar-2027.html">Календарь 2027</a><a href="FAQ.html">FAQ · 500</a>
 <a href="README.html">Справочник</a></nav></header>
 <main>{body}</main>
@@ -40,6 +41,8 @@ def page(filename, title, body):
 
 shutil.copy('scripts/search.js', out)
 for doc in Path('.').glob('*.md'):
+    if doc.name == 'AGENTS.md':
+        continue
     text = doc.read_text()
     content = markdown.markdown(text, extensions=['extra', 'toc'], extension_configs={'toc': {'slugify': markdown.extensions.toc.slugify_unicode}})
     content = re.sub(r'href="([\w-]+)\.md(?=["#])', r'href="\1.html', content)
@@ -76,6 +79,7 @@ page('index.html', 'Каталог цветов и подарков в Рост�
 
 editions(data, page)
 render(out, data, page)
+export(out)
 for path in out.glob('*.html'):
     tree = html.fromstring(path.read_text())
     for url in tree.xpath('//@href | //@src'):

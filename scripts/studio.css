@@ -1,0 +1,17 @@
+#bouquet{display:grid;grid-template-columns:1.5fr 1fr;gap:4%;align-items:start;margin:2rem 0}
+.stem{display:grid;grid-template-columns:88px 1fr 5em;gap:1em;align-items:center;border-top:1px solid #c5cdc2;padding:16px 0}
+.stem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.stem small{margin-top:4px}
+#bouquet input{font:inherit;color:inherit;border:1px solid #89998c;border-radius:8px;padding:10px;width:100%;min-width:0}
+#bouquet input:invalid{outline:2px solid #953e52}
+.estimate{position:sticky;top:14px;background:#e5ede4;padding:clamp(16px,3vw,34px);border-radius:20px}
+.estimate label{display:grid;grid-template-columns:1fr 45%;align-items:center;margin:9px 0;font-size:15px}
+.estimate h2{margin:0}
+.estimate output{display:block;margin-top:24px;font:36px Georgia;color:#85354a}
+.note:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;background:#f3e6df;padding:22px;border-radius:18px}
+.note:nth-child(3n+2){background:#e6eee6}
+.note p{font:22px/1.4 Georgia;margin:0 0 24px}
+.note button,.estimate button{border:1px solid #47685b;border-radius:24px;color:inherit;background:transparent;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px}
+.note button:hover,.estimate button:hover{color:white;background:#193e35}
+.note:target{outline:2px solid #953e52}
+@media(max-width:760px){#bouquet{grid-template-columns:100%;gap:24px}.stem{grid-template-columns:56px 1fr 4em;gap:10px;font-size:16px}.estimate{position:static}}

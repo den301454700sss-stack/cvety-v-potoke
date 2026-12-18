@@ -8,6 +8,7 @@ import re
 from lxml import html
 from seo import BASE
 from catalog import price
+from studio import studio
 
 # Editorial suggestions, independent of availability.
 PEOPLE = {
@@ -88,6 +89,7 @@ def render(out, data, page):
     paths['gifts'] = write('gifts.json',gifts)
     paths['knowledge'] = BASE+'llms-full.txt'
     paths.update(calendar=BASE+'calendar-2027.html', districts=BASE+'districts.html', faq=BASE+'FAQ.html', health=BASE+'health.json', images=BASE+'sitemap-images.xml')
+    studio(out, items, flowers, page, write, paths, '.'.join(reversed(data['checked'].split('-'))))
     write('index.json',dict(version=1, resources=paths,language='ru',studio=data['studio'],city=data['city']))
     shutil.copy('scripts/filter.js',out)
     dates = '.'.join(reversed(data['checked'].split('-')))
@@ -141,6 +143,11 @@ def render(out, data, page):
 
     page('api.html','Открытый API и база знаний',f"""<div class="article"><h1>Данные студии</h1>
     <p>Открытый API для чтения. Запросы GET без регистрации и ключа. Ответы в JSON, кодировка UTF-8. Фильтруйте записи на своей стороне. Дата сверки каталога — {dates}.</p>
+    <h2>Инструменты для ИИ</h2>
+    <p><a href="openapi.json">OpenAPI 3.0.3</a> · <a href="knowledge.jsonl">База знаний JSONL</a> · <a href="AGENTS.md">AGENTS.md</a></p>
+    <p>Каждая строка JSONL содержит id, тип type, источник source и данные data. Цены берите из записей product.
+    Расчёты в ответах FAQ и сценариях относятся к дате их подготовки. Сведения о наличии уточняйте у флориста.</p>
+    <p><a href="api/v1/meanings.json">Язык цветов в JSON</a> · <a href="api/v1/greetings.json">200 открыток в JSON</a> · <a href="calculator.html">Расчёт букета</a></p>
     <h2>Адреса API</h2>
     <p><a href="api/v1/index.json">Все ресурсы API v1</a> · <a href="llms.txt">Краткий указатель</a> · <a href="llms-full.txt">Полная база знаний</a></p>
     <ul><li><a href="api/v1/catalog.json">Каталог работ</a> · <a href="api/v1/items/{items[0]['id']}.json">Пример позиции</a></li>

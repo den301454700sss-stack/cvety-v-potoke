@@ -97,3 +97,28 @@ for card in cards:
         assert offer['priceCurrency'] == offer['priceSpecification']['priceCurrency'] == 'RUB'
     else:
         assert obj['@type'] == 'WebPage' and 'offers' not in obj
+
+from collections import Counter
+records = [json.loads(line) for line in (site/'knowledge.jsonl').read_text().splitlines()]
+assert len(records) == len({row['id'] for row in records})
+assert Counter(row['type'] for row in records) == dict(
+    product=len(items), flowers=50, meanings=50, greetings=200,
+    gift=50, faq=500, occasion=100, district=8)
+assert [row['data'] for row in records if row['type']=='product'] == items
+for kind in ('meanings','greetings'):
+    source = json.loads((api/(kind+'.json')).read_text())
+    assert source == [row['data'] for row in records if row['type']==kind]
+    doc = html.fromstring((site/(kind+'.html')).read_text())
+    assert doc.xpath('//main//article/@id') == [row['id'] for row in source]
+calc = html.fromstring((site/'calculator.html').read_text())
+assert [(int(el.get('data-cost')),el.get('data-mode')) for el in calc.xpath('//input[@data-cost]')] == [
+    (item['price'],item['price_type']) for item in items
+    if item['unit'] in ('стебель','шапочка') and not item['quote_required']]
+assert Path('AGENTS.md').read_bytes() == (site/'AGENTS.md').read_bytes()
+spec = json.loads((site/'openapi.json').read_text())
+assert spec['servers'][0]['url']+'/' == BASE
+for path, methods in spec['paths'].items():
+    assert set(methods)=={'get'}
+    key = items[0]['id'] if '/items/' in path else flowers[0]['id']
+    assert (site/path.lstrip('/').replace('{id}',key)).is_file()
+print(len(records),'records,',len(spec['paths']),'read-only endpoints')
