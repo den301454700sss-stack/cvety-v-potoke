@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Переходы из справочника · Цветы в потоке</title>
+<style>
+body{max-width:800px;margin:5vh auto;padding:1em;background:#faf8f2;color:#193e35;font:17px/1.6 system-ui}
+h1{font:normal clamp(34px,6vw,60px)/1.08 Georgia}
+section{padding:22px;border-radius:20px;background:#e6eee6}
+input{max-width:100%;font:inherit}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #bdc9be;padding:8px 3px}
+th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}
+@media(max-width:520px){table{font-size:13px}}
+</style>
+<small>ЦВЕТЫ В ПОТОКЕ　 /　 GITHUB PAGES</small>
+<h1>Переходы из справочника</h1>
+<p>Выберите локальный access_log сайта cvetyvpotoke.ru в формате Apache. Можно выбрать несколько непересекающихся журналов, в том числе .gz. Файлы читаются в браузере без отправки на сервер.</p>
+<section><input type="file" multiple aria-label="Журналы доступа"><p role="status">Ожидаю журнал.</p></section>
+<table hidden><thead><tr><th>Источник</th><th>2xx</th><th>3xx</th><th>4xx</th><th>5xx</th></tr></thead><tbody></tbody></table>
+<p>Учитываются GET-запросы с метками github / referral и кампанией cvety_guide. Источник — имя страницы справочника, index означает главную. Запросы могут включать повторы и обращения роботов. По ним нельзя определить число покупателей или заказов.</p>
+<small>Если хостинг не записал параметры адреса или отдал страницу до Apache, такой переход сюда не попадёт. Закройте вкладку, чтобы очистить отчёт.</small>
+<script>
+const input=document.querySelector('input'), statusLine=document.querySelector('[role=status]')
+const table=document.querySelector('table'), body=document.querySelector('tbody')
+input.onchange=async()=>{
+  input.disabled=true
+  body.replaceChildren()
+  table.hidden=true
+  const counts=new Map()
+  let total=0, parsed=0, tagged=0
+  function process(line){
+    if(!line.trim())return
+    total++
+    const m=line.match(/"GET (\/[^\s"]*) HTTP\/[\d.]+" ([2345])\d\d\b/)
+    if(!m)return
+    parsed++
+    const q=m[1].indexOf('?')
+    if(q<0)return
+    const params=new URLSearchParams(m[1].slice(q+1))
+    if(params.get('utm_source')!=='github'||params.get('utm_medium')!=='referral'||params.get('utm_campaign')!=='cvety_guide')return
+    const name=params.get('utm_content')
+    if(!name||!/^(api|budget|builder|calculator|calendar-2027|care|catalog|children|delivery|districts|faq|flowers|gifts|greetings|index|kashpo|knowledge|meanings|occasions|picker|portrait|readme|recipients|roses|seasons|sheep)$/.test(name))return
+    if(!counts.has(name))counts.set(name,[0,0,0,0])
+    counts.get(name)[Number(m[2])-2]++
+    tagged++
+  }
+  try{
+    statusLine.textContent='Читаю файлы…'
+    for(const file of input.files){
+      let stream=file.stream()
+      if(file.name.endsWith('.gz'))stream=stream.pipeThrough(new DecompressionStream('gzip'))
+      const reader=stream.pipeThrough(new TextDecoderStream()).getReader()
+      let rest=''
+      while(true){
+        const {done,value}=await reader.read()
+        if(done)break
+        const lines=(rest+value).split('\n')
+        rest=lines.pop()
+        lines.forEach(process)
+      }
+      process(rest)
+    }
+    for(const [name,values] of [...counts].sort((a,b)=>b[1][0]-a[1][0])){
+      const row=body.insertRow()
+      for(const cell of [name,...values])row.insertCell().textContent=cell
+    }
+    table.hidden=!tagged
+    statusLine.textContent=parsed?'Строк — '+total+'. Распознано GET-запросов — '+parsed+'. С метками справочника — '+tagged+'.':'Не удалось найти GET-запросы. Проверьте формат журнала.'
+  }catch{statusLine.textContent='Ошибка чтения. Распакуйте журнал и откройте текстовый файл.'}
+  finally{input.disabled=false}
+}
+</script>
+</html>
