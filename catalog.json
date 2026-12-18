@@ -55,7 +55,21 @@
       "price": 4700,
       "price_type": "fixed",
       "unit": "композиция",
-      "url": "https://cvetyvpotoke.ru/novogodnie-kompozicii/ovechka/"
+      "url": "https://cvetyvpotoke.ru/novogodnie-kompozicii/ovechka/",
+      "photo": "photos/sheep/newyear-sheep-single-20261204-1152.webp",
+      "photo_source": "https://cvetyvpotoke.ru/assets/newyear-sheep-single-20261204-1152.webp",
+      "photos": [
+        "photos/sheep/newyear-sheep-single-20261204-1152.webp",
+        "photos/sheep/newyear-sheep-20261203-1152.webp",
+        "photos/sheep/newyear-gallery-20261203-5-1152.webp",
+        "photos/sheep/newyear-gallery-20261203-4-1152.webp",
+        "photos/sheep/newyear-gallery-20261203-3-1152.webp",
+        "photos/sheep/newyear-gallery-20261203-2-1152.webp"
+      ],
+      "pickup_order_url": "https://cvetyvpotoke.ru/newyear-order/?product=ny26",
+      "pickup_price": 0,
+      "preorder": true,
+      "delivery_phone": "+79508588822"
     },
     {
       "name": "Композиция с 3D-фигуркой по фото",
