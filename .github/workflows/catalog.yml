@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
+        runner: [ubuntu-latest, ubuntu-24.04-arm, ubuntu-24.04]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 4
     permissions:
@@ -35,7 +35,7 @@ jobs:
           sparse-checkout: scripts
       - name: Download public catalog
         run: python3 scripts/fetch_catalog.py ${{ matrix.runner }}.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: hashFiles('*.html') != ''
         with:
           name: source-${{ matrix.runner }}-${{ github.run_attempt }}
@@ -63,7 +63,7 @@ jobs:
       - run: python scripts/test_catalog.py
       - name: Collect responses from this attempt
         if: github.event_name != 'workflow_dispatch' || inputs.refresh
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: source-*-${{ github.run_attempt }}
           merge-multiple: true
