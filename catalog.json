@@ -63,6 +63,78 @@
       "price_type": "from",
       "unit": "композиция",
       "url": "https://cvetyvpotoke.ru/kompozicii-s-figurkoj-po-foto/"
+    },
+    {
+      "name": "Белый букет",
+      "price": 4500,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/belyy-buket/",
+      "photo": "photos/9064.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_9064.jpg"
+    },
+    {
+      "name": "Гортензия — одна шапочка",
+      "price": 600,
+      "price_type": "fixed",
+      "unit": "шапочка",
+      "url": "https://cvetyvpotoke.ru/tovary/gortenziya-odna-shapochka/",
+      "photo": "photos/0828.webp",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_0828.webp"
+    },
+    {
+      "name": "Красно-персиковый букет",
+      "price": 15000,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/krasno-persikovyy-buket/",
+      "photo": "photos/7691.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7691.jpg"
+    },
+    {
+      "name": "Кремовый букет с лилией и персиковыми акцентами",
+      "price": 5000,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/kremovyy-buket-s-liliey-i-persikovymi-akcentami/",
+      "photo": "photos/6832.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_6832.jpg"
+    },
+    {
+      "name": "Коралловые пионы",
+      "price": 800,
+      "price_type": "from",
+      "unit": "стебель",
+      "url": "https://cvetyvpotoke.ru/tovary/piony-korallovye/",
+      "photo": "photos/3084.webp",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_3084.webp"
+    },
+    {
+      "name": "Пионы «Сара Бернар»",
+      "price": 700,
+      "price_type": "from",
+      "unit": "стебель",
+      "url": "https://cvetyvpotoke.ru/tovary/piony-sara-bernar/",
+      "photo": "photos/8204.webp",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8204.webp"
+    },
+    {
+      "name": "Розово-белый букет — большой",
+      "price": 6800,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/rozovo-belyy-buket-bolshoy/",
+      "photo": "photos/8465.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg"
+    },
+    {
+      "name": "Розово-белый букет — малый",
+      "price": 5000,
+      "price_type": "fixed",
+      "unit": "букет",
+      "url": "https://cvetyvpotoke.ru/tovary/rozovo-belyy-buket-malyy/",
+      "photo": "photos/8465.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_8465.jpg"
     }
   ]
 }
