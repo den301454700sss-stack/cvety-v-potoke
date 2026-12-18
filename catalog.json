@@ -10,35 +10,45 @@
       "price": 4500,
       "price_type": "fixed",
       "unit": "букет",
-      "url": "https://cvetyvpotoke.ru/tovary/rozovyy-buket-s-gortenziyami/"
+      "url": "https://cvetyvpotoke.ru/tovary/rozovyy-buket-s-gortenziyami/",
+      "photo": "photos/7061.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7061.jpg"
     },
     {
       "name": "Кремовый букет с лилией",
       "price": 5000,
       "price_type": "fixed",
       "unit": "букет",
-      "url": "https://cvetyvpotoke.ru/tovary/kremovyy-buket-s-liliey/"
+      "url": "https://cvetyvpotoke.ru/tovary/kremovyy-buket-s-liliey/",
+      "photo": "photos/7521.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7521.jpg"
     },
     {
       "name": "Кремово-розовый букет с каллами",
       "price": 6000,
       "price_type": "fixed",
       "unit": "букет",
-      "url": "https://cvetyvpotoke.ru/tovary/kremovo-rozovyy-buket-s-kallami/"
+      "url": "https://cvetyvpotoke.ru/tovary/kremovo-rozovyy-buket-s-kallami/",
+      "photo": "photos/7547.jpg",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_7547.jpg"
     },
     {
       "name": "Канделайт",
       "price": 350,
       "price_type": "from",
       "unit": "стебель",
-      "url": "https://cvetyvpotoke.ru/tovary/rozy-kandelait/"
+      "url": "https://cvetyvpotoke.ru/tovary/rozy-kandelait/",
+      "photo": "photos/3626.webp",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_3626.webp"
     },
     {
       "name": "Охара",
       "price": 400,
       "price_type": "from",
       "unit": "стебель",
-      "url": "https://cvetyvpotoke.ru/tovary/rozy-ohara/"
+      "url": "https://cvetyvpotoke.ru/tovary/rozy-ohara/",
+      "photo": "photos/6414_2.webp",
+      "photo_source": "https://cvetyvpotoke.ru/tovary/images/IMG_6414_2.webp"
     },
     {
       "name": "Новогодняя композиция «Овечка»",
