@@ -76,7 +76,54 @@
       "price": 7500,
       "price_type": "from",
       "unit": "композиция",
-      "url": "https://cvetyvpotoke.ru/kompozicii-s-figurkoj-po-foto/"
+      "url": "https://cvetyvpotoke.ru/kompozicii-s-figurkoj-po-foto/",
+      "photo": "photos/portrait/portrait-composition-20261201.webp",
+      "photo_source": "https://cvetyvpotoke.ru/assets/portrait-composition-20261201.webp",
+      "preorder": true,
+      "estimated_production_days": {
+        "min": 3,
+        "max": 4
+      },
+      "composition_height_cm": 30,
+      "composition_width_cm": 25,
+      "variants": [
+        {
+          "name": "Нежность в цветах",
+          "price": 7500,
+          "price_type": "from",
+          "url": "https://cvetyvpotoke.ru/catalog.php?id=1",
+          "constructor_url": "https://cvetyvpotoke.ru/#create-1",
+          "photo": "photos/portrait/tenderness-in-flowers.jpeg",
+          "photo_source": "https://cvetyvpotoke.ru/assets/tenderness-in-flowers.jpeg"
+        },
+        {
+          "name": "Светлый образ",
+          "price": 7500,
+          "price_type": "from",
+          "url": "https://cvetyvpotoke.ru/catalog.php?id=2",
+          "constructor_url": "https://cvetyvpotoke.ru/#create-2",
+          "photo": "photos/portrait/light-look.jpeg",
+          "photo_source": "https://cvetyvpotoke.ru/assets/light-look.jpeg"
+        },
+        {
+          "name": "Яркая история",
+          "price": 7500,
+          "price_type": "from",
+          "url": "https://cvetyvpotoke.ru/catalog.php?id=3",
+          "constructor_url": "https://cvetyvpotoke.ru/#create-3",
+          "photo": "photos/portrait/bright-story.jpeg",
+          "photo_source": "https://cvetyvpotoke.ru/assets/bright-story.jpeg"
+        },
+        {
+          "name": "Тёплые объятия",
+          "price": 7500,
+          "price_type": "from",
+          "url": "https://cvetyvpotoke.ru/catalog.php?id=4",
+          "constructor_url": "https://cvetyvpotoke.ru/#create-4",
+          "photo": "photos/portrait/for-mom.jpeg",
+          "photo_source": "https://cvetyvpotoke.ru/assets/for-mom.jpeg"
+        }
+      ]
     },
     {
       "name": "Белый букет",
