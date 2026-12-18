@@ -45,6 +45,7 @@ jobs:
   build:
     needs: source
     outputs:
+      artifact: github-pages-${{ github.run_attempt }}
       manifest: ${{ steps.changes.outputs.manifest }}
       key: ${{ steps.changes.outputs.key }}
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
@@ -86,9 +87,12 @@ jobs:
           fi
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
   deploy:
     needs: build
+    # The build validates the available sources, catalog age and rendered site.
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -100,8 +104,11 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
   indexnow:
     needs: [build, deploy]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:
