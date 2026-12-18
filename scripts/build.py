@@ -4,6 +4,8 @@ import re
 import shutil
 from html import escape
 from pathlib import Path
+from urllib.parse import urljoin, urldefrag
+from xml.etree import ElementTree as ET
 
 import markdown
 from seo import generate, BASE
@@ -96,9 +98,28 @@ page('index.html', 'Каталог цветов и подарков в Рост�
 <p>Сравните букеты, выберите цветы поштучно или найдите композицию для особого случая.</p>
 <a href="picker.html">Подобрать подарок по случаю →</a><p><a href="builder.html">Собрать свой букет →</a></p></div>
 <img alt="Розовые гортензии в букете" src="photos/7061.jpg"></div>
-<nav class="menu">{''.join(menu)}</nav>
+<nav class="menu" aria-label="Разделы каталога"><a href="#gift-guide">Как выбрать подарок</a>{''.join(menu)}</nav>
 <p>Цены сверены {date}. Доставка рассчитывается отдельно. Наличие и состав уточняйте в студии.</p>
-{''.join(sections)}""")
+{''.join(sections)}
+<section id="gift-guide" aria-labelledby="gift-heading">
+<h2 id="gift-heading">Как выбрать подарок</h2>
+<div class="grid">
+<div><h3>С чего начать</h3><ul>
+<li><a href="catalog.html">Каталог с фотографиями и ценами</a></li>
+<li><a href="budget.html">Букеты по бюджету от 3 до 15 тысяч рублей</a></li>
+<li><a href="roses.html">Монобукеты из роз</a></li>
+</ul></div>
+<div><h3>Кому и когда дарить</h3><ul>
+<li><a href="recipients.html">Цветы для близких и коллег</a></li>
+<li><a href="occasions.html">Букеты к разным праздникам</a></li>
+<li><a href="children.html">Детские композиции в кашпо-котиках</a></li>
+</ul></div>
+<div><h3>Подарки с характером</h3><ul>
+<li><a href="portrait.html">Цветы с 3D-фигуркой по фото</a></li>
+<li><a href="kashpo.html">Композиции в авторских кашпо</a></li>
+<li><a href="sheep.html">Новогодняя композиция «Овечка»</a></li>
+</ul></div>
+</div></section>""")
 
 editions(data, page)
 render(out, data, page)
@@ -118,3 +139,15 @@ from review import audit
 audit(out, data)
 
 track(out)
+
+# Every listed page must be reachable from the homepage without JavaScript.
+home = html.fromstring((out / 'index.html').read_text())
+linked = {
+    urldefrag(urljoin(BASE, a.get('href'))).url
+    for a in home.xpath('//a[@href]')
+    if a.text_content().strip() and 'nofollow' not in a.get('rel', '').lower().split()
+}
+listed = {loc.text for loc in ET.parse(out / 'sitemap.xml').findall('{*}url/{*}loc')}
+missing = listed - linked - {BASE}
+if missing:
+    raise ValueError(f'Missing homepage links: {sorted(missing)}')
