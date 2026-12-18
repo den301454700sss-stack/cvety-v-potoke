@@ -26,3 +26,21 @@ table{display:block;overflow:auto;border-collapse:collapse}
 td,th{padding:10px;border-bottom:1px solid #c7cec3;min-width:115px;overflow-wrap:normal}
 aside{background:#f2e6e0;padding:14px;font-size:15px}
 @media(max-width:700px){.intro{grid-template-columns:1fr}.intro img{height:230px}nav{gap:10px;font-size:14px}.logo{font-size:26px}}
+[hidden]{display:none!important}
+.lead{padding:clamp(22px,4vw,55px);background:#f3e6df;border-radius:24px}
+.lead h1{font-size:clamp(36px,5vw,68px)}
+.lead p{max-width:70ch}
+.filters{display:flex;flex-wrap:wrap;align-items:end;gap:18px;padding:25px 0;border-bottom:1px solid #c7cec3}
+.filters label{display:grid;gap:6px;flex:1 1 210px;font-size:15px;min-width:0}
+.filters .check{display:flex;align-items:center;align-self:center}
+.filters input,.filters select,.filters button{background:white;color:inherit;min-width:0;font:inherit;border:1px solid #8b9b92;border-radius:10px;padding:12px}
+.filters button{background:#193e35;color:white;cursor:pointer}
+.filters input[type=checkbox]{accent-color:#193e35;width:19px;height:19px}
+.results h2{font-size:32px;margin:12px 0}
+.results p{font-size:16px}
+.results b{display:block}
+.results article:target{outline:2px solid #953e52;outline-offset:6px}
+.flora details{font-size:13px;cursor:pointer;overflow-wrap:anywhere}
+.flora img{object-fit:contain;background:#eeeae2}
+pre{overflow:auto;padding:18px;background:#e7ede5}
+nav a:hover{text-decoration:underline}

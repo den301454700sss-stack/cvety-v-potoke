@@ -1,0 +1,868 @@
+[
+  {
+    "id": "alstroemeria",
+    "name": "Альстромерия",
+    "latin": "Alstroemeria",
+    "season": "Весь год",
+    "choice": "Штрихи на лепестках заметны вблизи. Несколько веточек создают пёстрый букет для рабочего стола.",
+    "care": "Удаляйте желтеющие листья и отцветшие венчики, оставляя соседние бутоны.",
+    "item_ids": [],
+    "image": "photos/flora/alstroemeria.jpeg",
+    "credit": {
+      "file": "Alstroemeria_aurantiaca.jpg",
+      "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+      "source": "https://commons.wikimedia.org/wiki/File:Alstroemeria_aurantiaca.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "amaryllis-belladonna",
+    "name": "Амариллис",
+    "latin": "Amaryllis belladonna",
+    "season": "Конец лета–осень",
+    "choice": "Розовые воронки появляются на безлистном стебле. Для осеннего подарка уточните название, зимой под именем амариллиса часто продают гиппеаструм.",
+    "care": "Держите вдали от животных и детей. Подберите устойчивую вазу под вес соцветия.",
+    "item_ids": [],
+    "image": "photos/flora/amaryllis-belladonna.jpeg",
+    "credit": {
+      "file": "Naked_Ladies,_Hinsdale_Rhododendron_Garden_(15022561349).jpg",
+      "author": "Bureau of Land Management Oregon and Washington from Portland, America",
+      "source": "https://commons.wikimedia.org/wiki/File:Naked_Ladies,_Hinsdale_Rhododendron_Garden_(15022561349).jpg",
+      "license": "Public domain",
+      "license_url": null
+    }
+  },
+  {
+    "id": "anemone-coronaria",
+    "name": "Анемона",
+    "latin": "Anemone coronaria",
+    "season": "Зима–весна",
+    "choice": "Тёмная серединка на фоне светлых лепестков создаёт графичный контраст. Подходит для монохромной фотосессии.",
+    "care": "Дайте цветкам пространство для раскрытия при свете. Тонкие стебли поддержите высокой вазой.",
+    "item_ids": [],
+    "image": "photos/flora/anemone-coronaria.jpeg",
+    "credit": {
+      "file": "Anemone-coronaria-2016-Zachi-Evenor.jpg",
+      "author": "Zachi Evenor",
+      "source": "https://commons.wikimedia.org/wiki/File:Anemone-coronaria-2016-Zachi-Evenor.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": "anthurium-andraeanum",
+    "name": "Антуриум",
+    "latin": "Anthurium andraeanum",
+    "season": "Весь год",
+    "choice": "Глянцевое покрывало в форме сердца окружает початок. Для современной композиции на годовщину добавьте гладкие крупные листья.",
+    "care": "Не прижимайте покрывало упаковкой. Избегайте холодной воды и сквозняков.",
+    "item_ids": [],
+    "image": "photos/flora/anthurium-andraeanum.jpeg",
+    "credit": {
+      "file": "AnthuriumAndraenum.jpg",
+      "author": "Taken by Fanghong",
+      "source": "https://commons.wikimedia.org/wiki/File:AnthuriumAndraenum.jpg",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5"
+    }
+  },
+  {
+    "id": "centaurea-cyanus",
+    "name": "Василёк",
+    "latin": "Centaurea cyanus",
+    "season": "Июнь–август",
+    "choice": "Зубчатые синие корзинки добавляют контраст нивяникам и злакам. Подойдут для неформальной летней встречи.",
+    "care": "Распутывайте тонкие веточки осторожно. Срезайте увядшие боковые корзинки отдельно.",
+    "item_ids": [],
+    "image": "photos/flora/centaurea-cyanus.jpeg",
+    "credit": {
+      "file": "Centaurea_cyanus_flower_001.jpg",
+      "author": "Orikrin1998",
+      "source": "https://commons.wikimedia.org/wiki/File:Centaurea_cyanus_flower_001.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  {
+    "id": "dianthus-caryophyllus",
+    "name": "Гвоздика",
+    "latin": "Dianthus caryophyllus",
+    "season": "Весь год",
+    "choice": "Бархатистый край лепестков хорошо виден в плотных группах. Для нежного букета подруге соедините пудровые и персиковые оттенки.",
+    "care": "Обновляйте срез между узлами стебля. Держите вдали от спелых фруктов.",
+    "item_ids": [],
+    "image": "photos/flora/dianthus-caryophyllus.jpeg",
+    "credit": {
+      "file": "W_carnation4051.jpg",
+      "author": "草花写真館",
+      "source": "https://commons.wikimedia.org/wiki/File:W_carnation4051.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "dahlia",
+    "name": "Георгин",
+    "latin": "Dahlia",
+    "season": "Июль–октябрь",
+    "choice": "Сорта бывают шаровидными и с длинными заострёнными лепестками. Один крупный георгин может стать центром осеннего букета.",
+    "care": "Для вручения сегодня выбирайте уже раскрытые соцветия. Не оставляйте букет в тёплой машине.",
+    "item_ids": [],
+    "image": "photos/flora/dahlia.jpeg",
+    "credit": {
+      "file": "Scarlet-flowered_dahlia_clean.jpg",
+      "author": "S. Edwards, Sansum",
+      "source": "https://commons.wikimedia.org/wiki/File:Scarlet-flowered_dahlia_clean.jpg",
+      "license": "Public domain",
+      "license_url": null
+    }
+  },
+  {
+    "id": "gerbera",
+    "name": "Гербера",
+    "latin": "Gerbera",
+    "season": "Весь год",
+    "choice": "Крупная корзинка с контрастной серединой задаёт цвет всей композиции. Для поздравления с победой подойдут яркие одиночные акценты.",
+    "care": "Вымойте вазу и налейте немного воды. Узкое горлышко поддержит длинные стебли.",
+    "item_ids": [],
+    "image": "photos/flora/gerbera.jpeg",
+    "credit": {
+      "file": "Unidentified_Gerbera.jpg",
+      "author": "Dmitry Makeev",
+      "source": "https://commons.wikimedia.org/wiki/File:Unidentified_Gerbera.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "hyacinthus-orientalis",
+    "name": "Гиацинт",
+    "latin": "Hyacinthus orientalis",
+    "season": "Зима–весна",
+    "choice": "Плотная кисть даёт заметный аромат даже в одиночку. Подойдёт любителям душистых цветов в просторной комнате.",
+    "care": "Сохраните плотное донце у основания, если оно осталось после срезки. Поддержите тяжёлую кисть вазой.",
+    "item_ids": [],
+    "image": "photos/flora/hyacinthus-orientalis.jpeg",
+    "credit": {
+      "file": "Hyacinth_flower.jpg",
+      "author": "Plantman",
+      "source": "https://commons.wikimedia.org/wiki/File:Hyacinth_flower.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "hippeastrum",
+    "name": "Гиппеаструм",
+    "latin": "Hippeastrum",
+    "season": "Зима–весна",
+    "choice": "Огромные красные или белые граммофоны выразительны в новогодней композиции с хвойными ветками.",
+    "care": "Полый стебель легко расщепляется. Зафиксируйте основание флористической лентой и регулярно освежайте воду.",
+    "item_ids": [],
+    "image": "photos/flora/hippeastrum.jpeg",
+    "credit": {
+      "file": "Hippeastrum_reginae.jpg",
+      "author": "Drew Avery",
+      "source": "https://commons.wikimedia.org/wiki/File:Hippeastrum_reginae.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": "gypsophila-paniculata",
+    "name": "Гипсофила",
+    "latin": "Gypsophila paniculata",
+    "season": "Лето",
+    "choice": "Воздушное облако мелких цветков смягчает строгую форму роз. Самостоятельные веточки подходят для небольших ваз на гостевых столах.",
+    "care": "Не опрыскивайте плотные соцветия. Для сухоцвета подвесьте ветки в сухом проветриваемом месте.",
+    "item_ids": [],
+    "image": "photos/flora/gypsophila-paniculata.jpeg",
+    "credit": {
+      "file": "Gypsophila_paniculata_sl17.jpg",
+      "author": "Stefan.lefnaer",
+      "source": "https://commons.wikimedia.org/wiki/File:Gypsophila_paniculata_sl17.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "gladiolus",
+    "name": "Гладиолус",
+    "latin": "Gladiolus",
+    "season": "Июль–сентябрь",
+    "choice": "Высокий колос хорош для торжественного вручения на сцене или к началу учебного года. Для ребёнка заранее оцените длину.",
+    "care": "Используйте тяжёлую вазу. Удаляйте нижние увядшие цветки по мере раскрытия верхних.",
+    "item_ids": [],
+    "image": "photos/flora/gladiolus.jpeg",
+    "credit": {
+      "file": "0_Gladiolus_italicus_-_Samoëns_(1).JPG",
+      "author": "Jean-Pol GRANDMONT",
+      "source": "https://commons.wikimedia.org/wiki/File:0_Gladiolus_italicus_-_Samo%C3%ABns_(1).JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "gomphrena-globosa",
+    "name": "Гомфрена",
+    "latin": "Gomphrena globosa",
+    "season": "Лето–осень",
+    "choice": "Небольшие шарики на тонких стеблях добавляют ритм полевому букету. Часть подарка можно сохранить в виде сухоцветов.",
+    "care": "Для сушки отделите веточки до увядания, держите вдали от влажного воздуха.",
+    "item_ids": [],
+    "image": "photos/flora/gomphrena-globosa.jpeg",
+    "credit": {
+      "file": "Gomphrena_globosa_All_Around_Purple_1zz.jpg",
+      "author": "Photo by David J. Stang",
+      "source": "https://commons.wikimedia.org/wiki/File:Gomphrena_globosa_All_Around_Purple_1zz.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "hydrangea-macrophylla",
+    "name": "Гортензия",
+    "latin": "Hydrangea macrophylla",
+    "season": "Июнь–сентябрь",
+    "choice": "Одна пышная шапка даёт объём небольшому подарку. Голубые и розовые соцветия хорошо сочетаются со светлыми розами.",
+    "care": "Снимите часть крупных листьев и чаще доливайте воду. До вручения держите стебель в воде.",
+    "item_ids": [
+      "hydrangea",
+      "hydrangea-pink"
+    ],
+    "image": "photos/flora/hydrangea-macrophylla.jpeg",
+    "credit": {
+      "file": "(Natural)_Hydrangea_macrophylla,_Iwafune,_Isumi,_Chiba,_Japan_2.jpg",
+      "author": "belvedere04",
+      "source": "https://commons.wikimedia.org/wiki/File:(Natural)_Hydrangea_macrophylla,_Iwafune,_Isumi,_Chiba,_Japan_2.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": "delphinium",
+    "name": "Дельфиниум",
+    "latin": "Delphinium",
+    "season": "Июнь–август",
+    "choice": "Длинные синие кисти задают высоту композиции для зала. В низкой вазе будут неустойчивы.",
+    "care": "Перевозите с опорой, поставьте в высокую вазу. Растение ядовито при проглатывании.",
+    "item_ids": [],
+    "image": "photos/flora/delphinium.png",
+    "credit": {
+      "file": "Delphinium_elatum_var._palmatifidum_as_Delphinium_intermedium_var._palmatifidum_by_S._A._Drake._Edwards's_Botanical_Register_vol._24,_t._38_(1838).tif",
+      "author": "Sarah Ann Drake",
+      "source": "https://commons.wikimedia.org/wiki/File:Delphinium_elatum_var._palmatifidum_as_Delphinium_intermedium_var._palmatifidum_by_S._A._Drake._Edwards%27s_Botanical_Register_vol._24,_t._38_(1838).tif",
+      "license": "Public domain",
+      "license_url": null
+    }
+  },
+  {
+    "id": "lathyrus-odoratus",
+    "name": "Душистый горошек",
+    "latin": "Lathyrus odoratus",
+    "season": "Весна–лето",
+    "choice": "Лепестки напоминают крылья бабочек. Небольшую охапку лучше вручить в день сборки, например утром перед свадьбой.",
+    "care": "Сразу поставьте в воду, берегите от жары и фруктов. Горошины декоративного растения несъедобны.",
+    "item_ids": [],
+    "image": "photos/flora/lathyrus-odoratus.jpeg",
+    "credit": {
+      "file": "Sweet_Pea-7.jpg",
+      "author": "Aftabbanoori",
+      "source": "https://commons.wikimedia.org/wiki/File:Sweet_Pea-7.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "iris-germanica",
+    "name": "Ирис",
+    "latin": "Iris",
+    "season": "Весна–начало лета",
+    "choice": "Три верхних лепестка и ниспадающие доли создают выразительный силуэт. Синие ирисы подойдут для короткого весеннего поздравления.",
+    "care": "Выбирайте окрашенные бутоны и прохладное место. Раскрытые цветки легко повредить в пути.",
+    "item_ids": [],
+    "image": "photos/flora/iris-germanica.jpeg",
+    "credit": {
+      "file": "Iris_Germanica_2012-2.jpg",
+      "author": "User:GinoMM",
+      "source": "https://commons.wikimedia.org/wiki/File:Iris_Germanica_2012-2.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "zantedeschia-aethiopica",
+    "name": "Калла",
+    "latin": "Zantedeschia aethiopica",
+    "season": "Весна–лето",
+    "choice": "Воронка покрывала и длинная линия стебля особенно заметны в лаконичном свадебном букете. Сочетайте с гладкой зеленью.",
+    "care": "Поставьте в небольшое количество чистой воды и не сдавливайте мягкие стебли лентой.",
+    "item_ids": [
+      "calla"
+    ],
+    "image": "photos/flora/zantedeschia-aethiopica.jpeg",
+    "credit": {
+      "file": "Zantedeschia_aethiopica_-1.jpg",
+      "author": "Eric Hunt",
+      "source": "https://commons.wikimedia.org/wiki/File:Zantedeschia_aethiopica_-1.jpg",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5"
+    }
+  },
+  {
+    "id": "cosmos-bipinnatus",
+    "name": "Космея",
+    "latin": "Cosmos bipinnatus",
+    "season": "Июль–октябрь",
+    "choice": "Тонкая зелень и широкие лепестки создают лёгкий силуэт. Несколько стеблей украсят стол для завтрака.",
+    "care": "Оставьте свободное место вокруг цветков и избегайте жаркого окна.",
+    "item_ids": [],
+    "image": "photos/flora/cosmos-bipinnatus.jpeg",
+    "credit": {
+      "file": "Cosmos_bipinnatus_pink,_Burdwan,_West_Bengal,_India_10_01_2013.jpg",
+      "author": "Joydeep",
+      "source": "https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_pink,_Burdwan,_West_Bengal,_India_10_01_2013.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "pycnosorus-globosus",
+    "name": "Краспедия",
+    "latin": "Pycnosorus globosus",
+    "season": "Лето–осень",
+    "choice": "Жёлтые сферы на прямых стеблях подходят для лаконичного подарка дизайнеру. Выразительно смотрятся группой на разной высоте.",
+    "care": "Для сухой композиции уберите воду и сушите стебли прямо, чтобы сохранить линии.",
+    "item_ids": [],
+    "image": "photos/flora/pycnosorus-globosus.jpeg",
+    "credit": {
+      "file": "Pycnosorus_globosus_flowerhead1_(17796565360).jpg",
+      "author": "Harry Rose from South West Rocks, Australia",
+      "source": "https://commons.wikimedia.org/wiki/File:Pycnosorus_globosus_flowerhead1_(17796565360).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  {
+    "id": "lavandula-angustifolia",
+    "name": "Лаванда",
+    "latin": "Lavandula angustifolia",
+    "season": "Июнь–август",
+    "choice": "Серо-зелёная листва и фиолетовые колоски подойдут для подарка в загородный дом. Уточните, нравится ли получателю запах.",
+    "care": "Свежие ветки держите в воде, а для сушки свяжите в небольшие пучки и подвесьте в тени.",
+    "item_ids": [],
+    "image": "photos/flora/lavandula-angustifolia.jpeg",
+    "credit": {
+      "file": "Lavandula_angustifolia_-_Köhler–s_Medizinal-Pflanzen-087.jpg",
+      "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+      "source": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-087.jpg",
+      "license": "Public domain",
+      "license_url": null
+    }
+  },
+  {
+    "id": "convallaria-majalis",
+    "name": "Ландыш",
+    "latin": "Convallaria majalis",
+    "season": "Май",
+    "choice": "Крошечные колокольчики с сильным запахом подходят для камерного весеннего подарка. Выбирайте цветы из питомника.",
+    "care": "Все части ядовиты. Держите вдали от детей и животных, воду из вазы сразу выливайте.",
+    "item_ids": [],
+    "image": "photos/flora/convallaria-majalis.jpeg",
+    "credit": {
+      "file": "Convallaria_majalis_inflorescence_-_Keila.jpg",
+      "author": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "matthiola-incana",
+    "name": "Левкой",
+    "latin": "Matthiola incana",
+    "season": "Весна–лето",
+    "choice": "Махровые кисти с пряным запахом подходят для вечернего подарка тому, кто любит насыщенные ароматы.",
+    "care": "Очистите стебель от нижних листьев и каждый день мойте вазу, чтобы вода не приобрела запах.",
+    "item_ids": [],
+    "image": "photos/flora/matthiola-incana.jpeg",
+    "credit": {
+      "file": "Matthiola_incana6.jpg",
+      "author": "KENPEI",
+      "source": "https://commons.wikimedia.org/wiki/File:Matthiola_incana6.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "lilium",
+    "name": "Лилия",
+    "latin": "Lilium",
+    "season": "Лето",
+    "choice": "Бутоны на одной ветке раскрываются по очереди. Сначала уточните отношение к аромату. В дом с кошками лилии приносить нельзя, опасны даже пыльца и вода из вазы.",
+    "care": "Удаляйте увядшие цветки по одному. Пыльцу с ткани снимайте сухой липкой лентой.",
+    "item_ids": [
+      "lily-cream",
+      "lily-peach"
+    ],
+    "image": "photos/flora/lilium.jpeg",
+    "credit": {
+      "file": "Lilium_candidum_1.jpg",
+      "author": "Stan Shebs",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilium_candidum_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "antirrhinum-majus",
+    "name": "Львиный зев",
+    "latin": "Antirrhinum majus",
+    "season": "Июнь–сентябрь",
+    "choice": "Венчики похожи на маленькие раскрытые пасти. Несколько стеблей добавляют высоту букету к окончанию учебного года.",
+    "care": "Храните вертикально, чтобы растущая верхушка не загнулась в сторону.",
+    "item_ids": [],
+    "image": "photos/flora/antirrhinum-majus.jpeg",
+    "credit": {
+      "file": "Antirrhinum_majus_BCBG_(02).jpg",
+      "author": "Craig Franklin",
+      "source": "https://commons.wikimedia.org/wiki/File:Antirrhinum_majus_BCBG_(02).jpg",
+      "license": "CC BY-SA 3.0 au",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en"
+    }
+  },
+  {
+    "id": "papaver-nudicaule",
+    "name": "Мак голостебельный",
+    "latin": "Papaver nudicaule",
+    "season": "Весна–лето",
+    "choice": "Тонкие лепестки похожи на жатую бумагу. Абрикосовые маки особенно выразительны в свободной композиции для фотосессии.",
+    "care": "Не трогайте лепестки при распаковке и не ставьте на сквозняк.",
+    "item_ids": [],
+    "image": "photos/flora/papaver-nudicaule.jpeg",
+    "credit": {
+      "file": "Wild_wachsender,_hellgelb_blühender_Islandmohn_(Papaver_nudicaule).jpg",
+      "author": "W. Pfahler",
+      "source": "https://commons.wikimedia.org/wiki/File:Wild_wachsender,_hellgelb_bl%C3%BChender_Islandmohn_(Papaver_nudicaule).jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "acacia-dealbata",
+    "name": "Мимоза",
+    "latin": "Acacia dealbata",
+    "season": "Февраль–март",
+    "choice": "К 8 Марта под этим названием обычно дарят акацию серебристую. Пушистые жёлтые шарики хорошо видны рядом с белыми тюльпанами.",
+    "care": "Берегите от горячего воздуха батареи и пересыхания в дороге.",
+    "item_ids": [],
+    "image": "photos/flora/acacia-dealbata.jpeg",
+    "credit": {
+      "file": "Acacia_dealbata-1.jpg",
+      "author": "Eugene Zelenko (talk · contribs)",
+      "source": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "echinops-ritro",
+    "name": "Мордовник",
+    "latin": "Echinops ritro",
+    "season": "Июль–сентябрь",
+    "choice": "Синие колючие шары подчёркивают мягкость георгинов. Подходят для фактурного осеннего подарка взрослому.",
+    "care": "Беритесь за стебель ниже головки. Не ставьте там, где соцветия можно задеть рукой.",
+    "item_ids": [],
+    "image": "photos/flora/echinops-ritro.jpeg",
+    "credit": {
+      "file": "ECHINOPS_RITRO_-_APIS_-_IB-544_(Panical_blau).JPG",
+      "author": "Isidre blanc",
+      "source": "https://commons.wikimedia.org/wiki/File:ECHINOPS_RITRO_-_APIS_-_IB-544_(Panical_blau).JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "narcissus-pseudonarcissus",
+    "name": "Нарцисс",
+    "latin": "Narcissus",
+    "season": "Март–май",
+    "choice": "Жёлтая или белая коронка напоминает о начале весны. Монобукет удобно подарить на встрече после долгой зимы.",
+    "care": "После срезки выдержите отдельно в воде несколько часов из-за сока. Перед смешиванием с другими цветами не подрезайте повторно.",
+    "item_ids": [],
+    "image": "photos/flora/narcissus-pseudonarcissus.jpeg",
+    "credit": {
+      "file": "Avilly-Saint-Léonard_(60),_fleurissement_des_jonquilles_dans_la_forêt_de_Chantilly_2.JPG",
+      "author": "Pierre Poschadel",
+      "source": "https://commons.wikimedia.org/wiki/File:Avilly-Saint-L%C3%A9onard_(60),_fleurissement_des_jonquilles_dans_la_for%C3%AAt_de_Chantilly_2.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "nerine-bowdenii",
+    "name": "Нерине",
+    "latin": "Nerine bowdenii",
+    "season": "Осень",
+    "choice": "Узкие волнистые лепестки напоминают ленты. Розовая нерине добавит лёгкости плотному букету к юбилею.",
+    "care": "При перевозке оставьте пространство вокруг зонтика. Удаляйте увядшие цветки по одному.",
+    "item_ids": [],
+    "image": "photos/flora/nerine-bowdenii.jpeg",
+    "credit": {
+      "file": "Nerine_bowdenii_HRM2.JPG",
+      "author": "Cillas",
+      "source": "https://commons.wikimedia.org/wiki/File:Nerine_bowdenii_HRM2.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "leucanthemum-vulgare",
+    "name": "Нивяник",
+    "latin": "Leucanthemum vulgare",
+    "season": "Июнь–август",
+    "choice": "Крупная белая корзинка с жёлтым центром напоминает ромашку. Выберите нивяник для летнего пикника или камерной свадьбы.",
+    "care": "Снимайте подсохшие листья, обновляйте срезы и держите букет в тени.",
+    "item_ids": [],
+    "image": "photos/flora/leucanthemum-vulgare.jpeg",
+    "credit": {
+      "file": "Leucanthemum_vulgare_'Filigran'_Flower_2200px.jpg",
+      "author": "Photo by and (c)2008 Derek Ramsey (Ram-Man). Co-attribution must be given to the Chanticleer Garden.",
+      "source": "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_%27Filigran%27_Flower_2200px.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "peony",
+    "name": "Пион",
+    "latin": "Paeonia",
+    "season": "Май–июль",
+    "choice": "Крупные округлые бутоны раскрываются в рыхлые шары. Для подарка на несколько дней попросите бутоны, которые уже показывают цвет и слегка поддаются нажатию.",
+    "care": "Оставьте между головками место для раскрытия и уберите вазу с солнца.",
+    "item_ids": [
+      "coral",
+      "sarah"
+    ],
+    "image": "photos/flora/peony.jpeg",
+    "credit": {
+      "file": "PaeoniaSuffruticosa7.jpg",
+      "author": "Taken by Fanghong",
+      "source": "https://commons.wikimedia.org/wiki/File:PaeoniaSuffruticosa7.jpg",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5"
+    }
+  },
+  {
+    "id": "helianthus-annuus",
+    "name": "Подсолнечник",
+    "latin": "Helianthus annuus",
+    "season": "Июль–сентябрь",
+    "choice": "Крупная золотистая корзинка эффектно выглядит с синим синеголовником. Подходит для поздравления с новосельем.",
+    "care": "Уберите лишние листья и подберите устойчивую вазу с широким основанием.",
+    "item_ids": [],
+    "image": "photos/flora/helianthus-annuus.jpeg",
+    "credit": {
+      "file": "2010_sonnenblume_(Helianthus_annuus).JPG",
+      "author": "Michael Hoelzl",
+      "source": "https://commons.wikimedia.org/wiki/File:2010_sonnenblume_(Helianthus_annuus).JPG",
+      "license": "Public domain",
+      "license_url": null
+    }
+  },
+  {
+    "id": "protea-cynaroides",
+    "name": "Протея королевская",
+    "latin": "Protea cynaroides",
+    "season": "Осень–весна",
+    "choice": "Крупная чаша с розовыми прицветниками заменяет несколько центральных цветков. Хороший акцент на открытие студии.",
+    "care": "Поставьте в тяжёлую вазу, подрежьте одревесневший стебель секатором и следите за водой.",
+    "item_ids": [],
+    "image": "photos/flora/protea-cynaroides.jpeg",
+    "credit": {
+      "file": "Peninsula_Sandstone_Fynbos_-_KingProtea_-_Table_Mountain.JPG",
+      "author": "S Molteno",
+      "source": "https://commons.wikimedia.org/wiki/File:Peninsula_Sandstone_Fynbos_-_KingProtea_-_Table_Mountain.JPG",
+      "license": "Public domain",
+      "license_url": null
+    }
+  },
+  {
+    "id": "ranunculus-asiaticus",
+    "name": "Ранункулюс",
+    "latin": "Ranunculus asiaticus",
+    "season": "Зима–весна",
+    "choice": "Тонкие лепестки уложены концентрическими слоями. В весеннем свадебном букете красиво смотрится рядом с анемонами.",
+    "care": "Не стягивайте полые стебли. Держите их в чистой прохладной воде.",
+    "item_ids": [],
+    "image": "photos/flora/ranunculus-asiaticus.jpeg",
+    "credit": {
+      "file": "Persian_Buttercup_01.jpg",
+      "author": "SuperJew",
+      "source": "https://commons.wikimedia.org/wiki/File:Persian_Buttercup_01.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "rose",
+    "name": "Роза",
+    "latin": "Rosa",
+    "season": "Весь год",
+    "choice": "Спираль лепестков делает розу центром букета. Для годовщины выберите любимый оттенок пары, а для благодарности — кремовый сорт с лёгким ароматом.",
+    "care": "Уберите листья ниже воды и обновите срез перед постановкой в вазу.",
+    "item_ids": [
+      "candlelight",
+      "ohara"
+    ],
+    "image": "photos/flora/rose.jpeg",
+    "credit": {
+      "file": "Rosa_rubiginosa_1.jpg",
+      "author": "Stan Shebs",
+      "source": "https://commons.wikimedia.org/wiki/File:Rosa_rubiginosa_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "matricaria-chamomilla",
+    "name": "Ромашка аптечная",
+    "latin": "Matricaria chamomilla",
+    "season": "Лето",
+    "choice": "Мелкие корзинки и рассечённая листва создают полевой силуэт. Для подарка любителю луговых цветов уточните у флориста размер головок.",
+    "care": "Уберите зелень из воды. Тонкие стебли держите свободно, без плотной обвязки.",
+    "item_ids": [],
+    "image": "photos/flora/matricaria-chamomilla.jpeg",
+    "credit": {
+      "file": "Matricaria_February_2008-1.jpg",
+      "author": "Alvesgaspar",
+      "source": "https://commons.wikimedia.org/wiki/File:Matricaria_February_2008-1.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "id": "eryngium-planum",
+    "name": "Синеголовник",
+    "latin": "Eryngium planum",
+    "season": "Лето–осень",
+    "choice": "Серо-синие звёздочки создают холодный акцент рядом с кремовыми розами. Уместны в строгом деловом букете.",
+    "care": "Держите колючие веточки внутри букета. Для сушки отделите их до потемнения стебля.",
+    "item_ids": [],
+    "image": "photos/flora/eryngium-planum.jpeg",
+    "credit": {
+      "file": "Eryngium_planum_bgiu.jpg",
+      "author": "No machine-readable author provided. Bogdan assumed (based on copyright claims).",
+      "source": "https://commons.wikimedia.org/wiki/File:Eryngium_planum_bgiu.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "syringa-vulgaris",
+    "name": "Сирень",
+    "latin": "Syringa vulgaris",
+    "season": "Апрель–май",
+    "choice": "Душистые метёлки создают эффект охапки из сада. На семейный праздник выбирайте ветки с частью уже раскрытых цветков.",
+    "care": "Уберите лишнюю листву и обновите срез острым секатором. Проверяйте уровень воды утром и вечером.",
+    "item_ids": [],
+    "image": "photos/flora/syringa-vulgaris.jpeg",
+    "credit": {
+      "file": "Lilac_Flower&Leaves,_SC,_Vic,_13.10.2007.jpg",
+      "author": "Jjron",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilac_Flower%26Leaves,_SC,_Vic,_13.10.2007.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "scabiosa-atropurpurea",
+    "name": "Скабиоза",
+    "latin": "Scabiosa atropurpurea",
+    "season": "Лето–осень",
+    "choice": "Рельефная серединка окружена оборкой лепестков. Вишнёвые сорта добавляют глубину нежному букету на свидание.",
+    "care": "Поддержите длинные стебли узкой вазой и не придавливайте головки более тяжёлыми цветами.",
+    "item_ids": [],
+    "image": "photos/flora/scabiosa-atropurpurea.jpeg",
+    "credit": {
+      "file": "Scabiosa_atropurpurea_maritima_\"pincushion_flowers\".jpg",
+      "author": "Rouibi Dhia Eddine Nadjm",
+      "source": "https://commons.wikimedia.org/wiki/File:Scabiosa_atropurpurea_maritima_%22pincushion_flowers%22.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "limonium-sinuatum",
+    "name": "Статица",
+    "latin": "Limonium sinuatum",
+    "season": "Лето–осень",
+    "choice": "Бумажистые чашечки долго сохраняют оттенок. Добавьте сиреневую статицу к подарку, часть которого хочется засушить.",
+    "care": "Для сушки отделите ветки от свежего букета и держите в тени с хорошей вентиляцией.",
+    "item_ids": [],
+    "image": "photos/flora/limonium-sinuatum.jpeg",
+    "credit": {
+      "file": "Tema_Nezahat_Gokyigit_Park_1060783_20080513133708.JPG",
+      "author": "Nevit Dilmen",
+      "source": "https://commons.wikimedia.org/wiki/File:Tema_Nezahat_Gokyigit_Park_1060783_20080513133708.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "strelitzia-reginae",
+    "name": "Стрелиция",
+    "latin": "Strelitzia reginae",
+    "season": "Весь год",
+    "choice": "Оранжевые и синие части цветка напоминают райскую птицу. Для новоселья в просторной квартире достаточно нескольких стеблей.",
+    "care": "Берегите тропический цветок от холода при доставке и не ставьте под кондиционер.",
+    "item_ids": [
+      "spiral-orange"
+    ],
+    "image": "photos/flora/strelitzia-reginae.jpeg",
+    "credit": {
+      "file": "Ave-do-paraíso,_Strelitzia_reginae,_em_Bagé,_Rio_Grande_do_Sul,_Brasil_-_55211233712.jpg",
+      "author": "Gabriel Collares",
+      "source": "https://commons.wikimedia.org/wiki/File:Ave-do-para%C3%ADso,_Strelitzia_reginae,_em_Bag%C3%A9,_Rio_Grande_do_Sul,_Brasil_-_55211233712.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "id": "tulip",
+    "name": "Тюльпан",
+    "latin": "Tulipa",
+    "season": "Февраль–май",
+    "choice": "Гладкие бокалы продолжают расти и изгибаться в вазе. Невысокий одноцветный букет удобно вручить весной учителю.",
+    "care": "Выберите высокую прямую вазу, ежедневно проверяйте воду и поворачивайте букет к свету разными сторонами.",
+    "item_ids": [],
+    "image": "photos/flora/tulip.jpeg",
+    "credit": {
+      "file": "צבעונים.JPG",
+      "author": "Dina L",
+      "source": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "id": "phalaenopsis",
+    "name": "Фаленопсис",
+    "latin": "Phalaenopsis",
+    "season": "Весь год",
+    "choice": "Цветки похожи на бабочек вдоль дуги. Один срезанный цветонос украсит минималистичный свадебный букет.",
+    "care": "Если ветка в капсуле, проверьте запас воды. Не оставляйте цветы возле холодного стекла.",
+    "item_ids": [],
+    "image": "photos/flora/phalaenopsis.jpeg",
+    "credit": {
+      "file": "Phalaenopsis_philippinensis_Orchi_008.jpg",
+      "author": "Orchi",
+      "source": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_philippinensis_Orchi_008.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "freesia",
+    "name": "Фрезия",
+    "latin": "Freesia",
+    "season": "Зима–весна",
+    "choice": "Цветки выстроены вдоль изогнутой веточки. Для любителя ароматов добавьте фрезию к однотонным тюльпанам.",
+    "care": "Не прижимайте верхушку упаковкой. Снимайте отцветшие воронки по мере раскрытия следующих.",
+    "item_ids": [],
+    "image": "photos/flora/freesia.jpeg",
+    "credit": {
+      "file": "Freesia.jpg",
+      "author": "The original uploader was Jeantosti at English Wikipedia.",
+      "source": "https://commons.wikimedia.org/wiki/File:Freesia.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "chrysanthemum",
+    "name": "Хризантема",
+    "latin": "Chrysanthemum",
+    "season": "Осень",
+    "choice": "Кустовые ветки заполняют промежутки, а одноголовые сорта дают крупный акцент. Для юбилея подойдут оба формата в одной гамме.",
+    "care": "Очистите нижнюю часть веток от листвы, промывайте вазу при смене воды.",
+    "item_ids": [],
+    "image": "photos/flora/chrysanthemum.jpeg",
+    "credit": {
+      "file": "Chrysanthemumclose.jpg",
+      "author": "WXchaser",
+      "source": "https://commons.wikimedia.org/wiki/File:Chrysanthemumclose.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "celosia-argentea",
+    "name": "Целозия",
+    "latin": "Celosia argentea",
+    "season": "Лето–осень",
+    "choice": "Бархатистые гребни или пушистые метёлки притягивают взгляд. Подойдут человеку, который любит необычные фактуры.",
+    "care": "Не мочите соцветия и не прижимайте их к стенке упаковки.",
+    "item_ids": [],
+    "image": "photos/flora/celosia-argentea.jpeg",
+    "credit": {
+      "file": "Celosia_argentea_flowering_q1.jpg",
+      "author": "Quadell (talk) (Uploads)",
+      "source": "https://commons.wikimedia.org/wiki/File:Celosia_argentea_flowering_q1.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "id": "cymbidium",
+    "name": "Цимбидиум",
+    "latin": "Cymbidium",
+    "season": "Осень–весна",
+    "choice": "Плотные восковые лепестки с пятнистой губой хорошо видны вблизи. Один цветок может стать акцентом в небольшой коробке.",
+    "care": "Проверьте, получает ли отдельный цветок воду из капсулы. Избегайте заломов лепестков.",
+    "item_ids": [],
+    "image": "photos/flora/cymbidium.jpeg",
+    "credit": {
+      "file": "Cymbidium_iridioides-1-bsi-yercaud-salem-India.jpg",
+      "author": "Yercaud-elango",
+      "source": "https://commons.wikimedia.org/wiki/File:Cymbidium_iridioides-1-bsi-yercaud-salem-India.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "zinnia-elegans",
+    "name": "Цинния",
+    "latin": "Zinnia elegans",
+    "season": "Июль–сентябрь",
+    "choice": "Яркие корзинки бывают плоскими и помпонными. Для дня рождения в саду соедините циннии двух близких оттенков.",
+    "care": "Выберите цветки на плотной шейке и меняйте воду ежедневно, не погружая листья.",
+    "item_ids": [],
+    "image": "photos/flora/zinnia-elegans.jpeg",
+    "credit": {
+      "file": "Zinnienblüte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg",
+      "author": "Ermell",
+      "source": "https://commons.wikimedia.org/wiki/File:Zinnienbl%C3%BCte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "id": "eustoma-grandiflorum",
+    "name": "Эустома",
+    "latin": "Eustoma",
+    "season": "Лето–осень",
+    "choice": "На ветке соседствуют бутоны и раскрытые цветки с волнистым краем. Нежная альтернатива розам для первого свидания.",
+    "care": "Снимайте засохшие бутоны и меняйте воду, не раздавливая тонкие ответвления.",
+    "item_ids": [],
+    "image": "photos/flora/eustoma-grandiflorum.jpeg",
+    "credit": {
+      "file": "Eustoma_exaltatum_-_Flickr_-_aspidoscelis_(1).jpg",
+      "author": "Patrick Alexander from Las Cruces, NM",
+      "source": "https://commons.wikimedia.org/wiki/File:Eustoma_exaltatum_-_Flickr_-_aspidoscelis_(1).jpg",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  }
+]

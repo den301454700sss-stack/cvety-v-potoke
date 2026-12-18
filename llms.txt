@@ -26,3 +26,9 @@
 - [Расчёт стоимости роз](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/roses.md)
 - [Выбор по получателю](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/recipients.md)
 - [Выбор по празднику](https://raw.githubusercontent.com/den301454700sss-stack/cvety-v-potoke/main/occasions.md)
+
+## Данные справочника
+- [Полная база знаний](https://den301454700sss-stack.github.io/cvety-v-potoke/llms-full.txt)
+- [Открытый API v1](https://den301454700sss-stack.github.io/cvety-v-potoke/api/v1/index.json)
+- [Энциклопедия цветов](https://den301454700sss-stack.github.io/cvety-v-potoke/flowers.html)
+- [Подбор подарка](https://den301454700sss-stack.github.io/cvety-v-potoke/picker.html)

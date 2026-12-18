@@ -7,6 +7,7 @@ from pathlib import Path
 
 import markdown
 from seo import generate
+from guide import render
 from markdown.extensions import toc
 from lxml import html
 from catalog import price
@@ -28,7 +29,7 @@ def page(filename, title, body):
 <title>{escape(title)} · Цветы в потоке</title>
 <link rel="stylesheet" href="style.css"></head>
 <body><header><a class="logo" href="index.html">✳ Цветы в потоке</a>
-<nav><a href="index.html">Каталог</a><a href="gifts.html">50 идей</a>
+<nav><a href="index.html">Каталог</a><a href="picker.html">Подбор подарка</a><a href="flowers.html">Энциклопедия</a><a href="api.html">API</a><a href="gifts.html">50 идей</a>
 <a href="delivery.html">Доставка</a><a href="FAQ.html">FAQ</a>
 <a href="README.html">Справочник</a></nav></header>
 <main>{body}</main>
@@ -63,12 +64,13 @@ page('index.html', 'Каталог цветов и подарков в Рост�
 <div class="intro"><div><small>РОСТОВ-НА-ДОНУ　 /　 {date}</small>
 <h1>Цветы и подарки</h1>
 <p>Сравните букеты, выберите цветы поштучно или найдите композицию для особого случая.</p>
-<a href="gifts.html">Подобрать подарок по случаю →</a></div>
+<a href="picker.html">Подобрать подарок по случаю →</a></div>
 <img alt="Розовые гортензии в букете" src="photos/7061.jpg"></div>
 <nav class="menu">{''.join(menu)}</nav>
 <p>Цены сверены {date}. Доставка рассчитывается отдельно. Наличие и состав уточняйте в студии.</p>
 {''.join(sections)}""")
 
+render(out, data, page)
 for path in out.glob('*.html'):
     tree = html.fromstring(path.read_text())
     for url in tree.xpath('//@href | //@src'):

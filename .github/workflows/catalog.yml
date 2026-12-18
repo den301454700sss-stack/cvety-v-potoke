@@ -18,6 +18,9 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      manifest: ${{ steps.changes.outputs.manifest }}
+      key: ${{ steps.changes.outputs.key }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -48,6 +51,9 @@ jobs:
           git restore -- catalog.md catalog.json
           echo "::warning::Using previously verified prices. Check connection to studio."
       - run: python scripts/build.py
+      - run: python scripts/test_guide.py
+      - id: changes
+        run: python scripts/indexnow.py manifest
       - name: Save verified catalog
         run: |
           git add -- catalog.json catalog.md
@@ -73,3 +79,28 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+  indexnow:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Submit changed public pages
+        env:
+          MANIFEST: ${{ needs.build.outputs.manifest }}
+          PUBLIC_KEY: ${{ needs.build.outputs.key }}
+        run: |
+          python3 scripts/indexnow.py submit
+          if test -f .github/indexnow.json; then
+            git add -- .github/indexnow.json
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m 'Сохранить контрольные суммы отправленных страниц'
+              git push origin HEAD:main
+            fi
+          fi
