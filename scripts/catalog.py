@@ -5,12 +5,13 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urljoin
-import subprocess
+import sys
+from copy import deepcopy
+from fetch_catalog import fetch, LIMIT, SOURCE
 from zoneinfo import ZoneInfo
 
 from lxml import html
 
-SOURCE = 'https://cvetyvpotoke.ru/tovary/'
 CAT = Path('catalog.json')
 
 
@@ -104,12 +105,36 @@ def table(data):
     return '\n'.join(lines)
 
 
+def verified(data, raw):
+    if len(raw) > LIMIT:
+        raise ValueError('Response too large')
+    candidate = deepcopy(data)
+    update(candidate, raw.decode('utf-8'))
+    return candidate
+
+
+def refresh(data, sources):
+    valid = []
+    for path in sources:
+        try:
+            candidate = verified(data, path.read_bytes())
+        except (ValueError, IndexError, OSError) as error:
+            print(f'Rejected {path.name} ({type(error).__name__})')
+            continue
+        print(f'Validated {path.name}')
+        valid.append(candidate)
+    if valid:
+        if any(x != valid[0] for x in valid[1:]):
+            raise ValueError('Catalog responses disagree. Check studio site before publishing.')
+        return valid[0]
+    print('Fetching directly on the build runner')
+    return verified(data, fetch())
+
+
 if __name__ == '__main__':
-    data = json.loads(CAT.read_text())
-    raw = subprocess.check_output([
-        'curl', '-4', '--fail', '--silent', '--show-error', '--max-time', '25',
-        '--max-filesize', '3000000', SOURCE])
-    update(data, raw.decode())
+    paths = sorted(Path(sys.argv[1]).glob('*.html')) if len(sys.argv) > 1 else []
+    data = refresh(json.loads(CAT.read_text()), paths)
     data['checked'] = datetime.now(ZoneInfo('Europe/Moscow')).date().isoformat()
+    output = table(data)
     CAT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
-    Path('catalog.md').write_text(table(data))
+    Path('catalog.md').write_text(output)

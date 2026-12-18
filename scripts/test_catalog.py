@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 from unittest import TestCase, main
 
-from catalog import update, table
+from catalog import update, table, refresh
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
 
 
 class CatalogTest(TestCase):
@@ -33,6 +35,39 @@ class CatalogTest(TestCase):
                       [self.cards[0].replace('₽', '$')] + self.cards[1:]):
             with self.assertRaises(ValueError):
                 self.read(cards)
+
+    def responses(self, *pages):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        files = []
+        for n, page in enumerate(pages):
+            path = Path(folder.name)/f'{n}.html'
+            path.write_text(page)
+            files.append(path)
+        return files
+
+    def test_alternate_runner(self):
+        valid = '<html>' + ''.join(self.cards) + '</html>'
+        files = self.responses('<html>incomplete', valid, valid)
+        with patch('catalog.fetch') as direct:
+            result = refresh(self.data, files)
+            direct.assert_not_called()
+        self.assertEqual(result['items'][0]['price'], 8501)
+        self.assertNotEqual(result, self.data)
+
+    def test_conflicting_prices(self):
+        valid = '<html>' + ''.join(self.cards) + '</html>'
+        with self.assertRaisesRegex(ValueError, 'disagree'):
+            refresh(self.data, self.responses(valid, valid.replace('501', '502')))
+
+    def test_direct_fallback_and_total_failure(self):
+        valid = '<html>' + ''.join(self.cards) + '</html>'
+        with patch('catalog.fetch',return_value=valid.encode()):
+            self.assertEqual(refresh(self.data, [])['items'][0]['price'],8501)
+        original = json.dumps(self.data)
+        with patch('catalog.fetch',side_effect=ConnectionError), self.assertRaises(ConnectionError):
+            refresh(self.data, self.responses('<html>incomplete'))
+        self.assertEqual(original,json.dumps(self.data))
 
     def test_new_product(self):
         new = """<article data-item-id="test-new">
