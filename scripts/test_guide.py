@@ -152,3 +152,24 @@ index = ET.parse(site/'sitemap-index.xml').getroot()
 assert index.tag == ns+'sitemapindex'
 assert [x.findtext(ns+'loc') for x in index.findall(ns+'sitemap')] == [
     BASE+'sitemap.xml', BASE+'sitemap-images.xml']
+
+# Keep rich previews consistent with each public page after catalog refreshes.
+titles, descriptions = set(), set()
+for path in site.glob('*.html'):
+    tree = html.fromstring(path.read_text())
+    def single(xpath):
+        values = tree.xpath(xpath)
+        assert len(values) == 1 and values[0].strip(), (path, xpath)
+        return values[0]
+    title = single('//head/title/text()')
+    description = single('//head/meta[@name="description"]/@content')
+    assert title not in titles and 15 <= len(title) <= 60, path
+    assert description not in descriptions and 90 <= len(description) <= 160, path
+    titles.add(title)
+    descriptions.add(description)
+    tags = {k: single(f'//head/meta[@property="og:{k}"]/@content') for k in
+            ('title','description','image','image:alt','url','site_name','type','locale')}
+    assert tags['title'] == title and tags['description'] == description
+    assert tags['url'] == single('//head/link[@rel="canonical"]/@href')
+    assert tags['image'].startswith(BASE+'photos/') and (site/tags['image'][len(BASE):]).is_file()
+print(len(titles), 'unique titles, descriptions and Open Graph sets verified')

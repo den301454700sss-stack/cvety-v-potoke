@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 
 import markdown
-from seo import generate
+from seo import generate, BASE
 from guide import render
 from markdown.extensions import toc
 from lxml import html
@@ -25,11 +25,33 @@ data = json.loads(Path('catalog.json').read_text())
 date = '.'.join(reversed(data['checked'].split('-')))
 
 
-def page(filename, title, body):
+metadata = {}
+for line in Path('scripts/metadata.txt').read_text().splitlines():
+    slug, photo_id, title, description = line.split('|')
+    if slug in metadata:
+        raise ValueError(f'Duplicate metadata for {slug}')
+    metadata[slug] = (photo_id, title, description)
+products = {item['id']: item for item in data['items']}
+
+
+def page(filename, original_title, body):
+    key = Path(filename).stem
+    photo_id, title, description = metadata[key]
+    photo = products.get(photo_id) or next(iter(products.values()))
+    properties = {
+        'title': title, 'description': description, 'site_name': data['studio'],
+        'type': 'website', 'locale': 'ru_RU',
+        'url': BASE if key == 'index' else BASE + filename,
+        'image': BASE + photo['photo'], 'image:alt': photo['description'],
+    }
+    og = '\n'.join(f'<meta property="og:{k}" content="{escape(v)}">'
+                   for k, v in properties.items())
     (out / filename).write_text(f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · Цветы в потоке</title>
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description)}">
+{og}
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"></head>
 <body><header><a class="logo" href="index.html">✳ Цветы в потоке</a>
 <nav><a href="index.html">Каталог</a><a href="builder.html">Конструктор</a><a href="care.html">Уход</a><a href="seasons.html">Сезоны</a><a href="calculator.html">Калькулятор</a><a href="meanings.html">Язык цветов</a><a href="greetings.html">Открытки</a><a href="picker.html">Подбор подарка</a><a href="flowers.html">Энциклопедия</a><a href="api.html">API</a><a href="gifts.html">50 идей</a>
