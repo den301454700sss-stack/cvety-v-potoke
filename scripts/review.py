@@ -1,12 +1,13 @@
 """Check local assets, publish an image sitemap and report remote failures separately."""
 from pathlib import Path
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree as ET
 import json
 import subprocess
 from lxml import html
+from catalog import check_age, MAX_AGE_DAYS
 from seo import BASE
 
 IMG = 'http://www.google.com/schemas/sitemap-image/1.1'
@@ -28,11 +29,8 @@ def status(url):
 
 
 def audit(out, data):
-    checked = date.fromisoformat(data['checked'])
+    check_age(data)
     now = datetime.now(timezone.utc)
-    age = (now.date()-checked).days
-    if age > 2 or age < -1:
-        raise ValueError('Review catalog date before publishing')
     sitemap = ET.parse(out/'sitemap.xml')
     images = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     docs = {f.name: html.fromstring(f.read_text()) for f in out.glob('*.html')}
@@ -91,7 +89,7 @@ def audit(out, data):
     errors = {k:v for k,v in results.items() if v!='ok'}
     if errors:
         print(f'::warning::{len(errors)} studio links need review. See health.json. Timeouts do not prove removal.')
-    report = dict(checked_at=now.isoformat(), catalog_date=data['checked'], max_age_days=2,
+    report = dict(checked_at=now.isoformat(), catalog_date=data['checked'], max_age_days=MAX_AGE_DAYS,
                   pages=len(docs), distinct_images=len(seen), studio_links=len(results),
                   confirmed=sum(v=='ok' for v in results.values()), review=errors)
     (out/'health.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))

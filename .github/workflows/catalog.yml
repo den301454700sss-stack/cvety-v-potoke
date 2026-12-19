@@ -45,6 +45,7 @@ jobs:
   build:
     needs: source
     outputs:
+      publish: ${{ steps.prices.outputs.publish }}
       artifact: github-pages-${{ github.run_attempt }}
       manifest: ${{ steps.changes.outputs.manifest }}
       key: ${{ steps.changes.outputs.key }}
@@ -70,13 +71,24 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/studio
       - name: Validate and refresh prices
-        if: github.event_name != 'workflow_dispatch' || inputs.refresh
-        run: python scripts/catalog.py "$RUNNER_TEMP/studio"
-      - run: python scripts/build.py
-      - run: python scripts/test_guide.py
-      - id: changes
-        run: python scripts/indexnow.py manifest
+        id: prices
+        env:
+          MANUAL_SNAPSHOT: ${{ github.event_name == 'workflow_dispatch' && !inputs.refresh && 'yes' || 'no' }}
+        run: |
+          if [ "$MANUAL_SNAPSHOT" = yes ]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          else
+            python scripts/catalog.py "$RUNNER_TEMP/studio"
+          fi
+      - name: Build and verify the guide
+        id: changes
+        if: steps.prices.outputs.publish == 'true'
+        run: |
+          python scripts/build.py
+          python scripts/test_guide.py
+          python scripts/indexnow.py manifest
       - name: Save verified catalog
+        if: steps.prices.outputs.publish == 'true'
         run: |
           git add -- catalog.json catalog.md
           if ! git diff --cached --quiet; then
@@ -86,13 +98,14 @@ jobs:
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v5
+        if: steps.prices.outputs.publish == 'true'
         with:
           name: github-pages-${{ github.run_attempt }}
           path: _site
   deploy:
     needs: build
     # The build validates the available sources, catalog age and rendered site.
-    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -1,11 +1,55 @@
 """Exercise updates without network access or writing repository files."""
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta
+from io import StringIO
 import json
+import os
 from pathlib import Path
+from subprocess import CompletedProcess
 from unittest import TestCase, main
 
-from catalog import update, table, refresh
-from unittest.mock import patch
+import fetch_catalog
+from catalog import update, table, refresh, update_files, MOSCOW
+from unittest.mock import call, patch
 from tempfile import TemporaryDirectory
+
+
+class FetchTest(TestCase):
+    def check_attempts(self, replies, waits, error=None):
+        responses = iter(replies)
+
+        def fake_curl(args, **kwargs):
+            code, status, retry = next(responses)
+            if retry:
+                Path(args[args.index('--dump-header') + 1]).write_text(f'Retry-After: {retry}\r\n')
+            if status == 200:
+                Path(args[args.index('--output') + 1]).write_bytes(b'catalog')
+            return CompletedProcess(args, code, stdout=f'{status:03d} dns=0.1')
+
+        with patch('fetch_catalog.subprocess.run', side_effect=fake_curl) as run, \
+                patch('fetch_catalog.time.sleep') as sleep, patch('builtins.print'):
+            if error:
+                with self.assertRaises(error) as caught:
+                    fetch_catalog.fetch()
+                self.assertIs(type(caught.exception), error)
+            else:
+                self.assertEqual(fetch_catalog.fetch(), b'catalog')
+            self.assertEqual(run.call_count, len(replies))
+            self.assertEqual(sleep.call_args_list, [call(delay) for delay in waits])
+
+    def test_timeout_then_success(self):
+        self.check_attempts([(28, 0, None)] * 2 + [(0, 200, None)], [5, 15])
+
+    def test_retry_limit(self):
+        self.check_attempts([(22, 503, None)] * 3, [5, 15], fetch_catalog.TransientError)
+
+    def test_retry_after(self):
+        self.check_attempts([(22, 429, 12), (0, 200, None)], [12])
+        self.check_attempts([(22, 429, 300)], [], fetch_catalog.TransientError)
+
+    def test_permanent_failure(self):
+        for status in (403, 404):
+            self.check_attempts([(22, status, None)], [], ConnectionError)
 
 
 class CatalogTest(TestCase):
@@ -68,6 +112,46 @@ class CatalogTest(TestCase):
         with patch('catalog.fetch',side_effect=ConnectionError), self.assertRaises(ConnectionError):
             refresh(self.data, self.responses('<html>incomplete'))
         self.assertEqual(original,json.dumps(self.data))
+
+    def saved_files(self, age):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = Path(folder.name) / 'catalog.json'
+        self.data['checked'] = (datetime.now(MOSCOW).date() - timedelta(days=age)).isoformat()
+        path.write_text(json.dumps(self.data))
+        path.with_suffix('.md').write_text(table(self.data))
+        return path
+
+    def test_outage_and_recovery(self):
+        path = self.saved_files(1)
+        markdown = path.with_suffix('.md')
+        summary = path.with_name('summary')
+        original = (path.read_bytes(), markdown.read_bytes())
+        with patch('catalog.CAT', path), patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(summary)), \
+                patch('catalog.fetch', side_effect=fetch_catalog.TransientError), redirect_stdout(StringIO()) as log:
+            self.assertFalse(update_files([]))
+            self.assertIn('::warning::', log.getvalue())
+            self.assertEqual(original, (path.read_bytes(), markdown.read_bytes()))
+            self.assertIn(self.data['checked'], summary.read_text())
+            valid = '<html>' + ''.join(self.cards) + '</html>'
+            self.assertTrue(update_files(self.responses(valid)))
+            restored = json.loads(path.read_text())
+            self.assertEqual(restored['checked'], datetime.now(MOSCOW).date().isoformat())
+            self.assertEqual(restored['items'][0]['price'], 8501)
+            self.assertEqual(markdown.read_text(), table(restored))
+
+    def test_bad_cache_or_invalid_source(self):
+        with patch('catalog.fetch', side_effect=fetch_catalog.TransientError):
+            for age in (3, -1):
+                with patch('catalog.CAT', self.saved_files(age)), self.assertRaises(ValueError):
+                    update_files([])
+            path = self.saved_files(1)
+            with patch('catalog.CAT', path):
+                with self.assertRaisesRegex(ValueError, 'downloaded'):
+                    update_files(self.responses('<html>broken'))
+                path.with_suffix('.md').write_text('broken')
+                with self.assertRaisesRegex(ValueError, 'inconsistent'):
+                    update_files([])
 
     def test_new_product(self):
         new = """<article data-item-id="test-new">

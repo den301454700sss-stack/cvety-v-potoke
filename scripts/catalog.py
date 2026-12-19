@@ -1,18 +1,29 @@
 """Read only public card data. Do not copy markup or execute site scripts."""
-from datetime import datetime
+from datetime import date, datetime
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import urljoin
 import sys
 from copy import deepcopy
-from fetch_catalog import fetch, LIMIT, SOURCE
+from fetch_catalog import fetch, LIMIT, SOURCE, TransientError
 from zoneinfo import ZoneInfo
 
 from lxml import html
 
 CAT = Path('catalog.json')
+MOSCOW = ZoneInfo('Europe/Moscow')
+MAX_AGE_DAYS = 2
+
+
+def check_age(data):
+    checked = date.fromisoformat(data['checked'])
+    age = (datetime.now(MOSCOW).date() - checked).days
+    if not 0 <= age <= MAX_AGE_DAYS:
+        raise ValueError(f'Catalog date {checked} outside the allowed {MAX_AGE_DAYS}-day window')
+    return age
 
 
 def safe(path):
@@ -131,10 +142,36 @@ def refresh(data, sources):
     return verified(data, fetch())
 
 
-if __name__ == '__main__':
-    paths = sorted(Path(sys.argv[1]).glob('*.html')) if len(sys.argv) > 1 else []
-    data = refresh(json.loads(CAT.read_text()), paths)
-    data['checked'] = datetime.now(ZoneInfo('Europe/Moscow')).date().isoformat()
+def update_files(paths):
+    """Return whether there is a verified catalog to publish in this run."""
+    saved = json.loads(CAT.read_text())
+    markdown = CAT.with_suffix('.md')
+    try:
+        data = refresh(saved, paths)
+    except TransientError:
+        # A supplied response that failed validation must still be investigated.
+        if paths:
+            raise ValueError('No valid catalog in the downloaded responses')
+        check_age(saved)
+        if not saved['items'] or markdown.read_text() != table(saved):
+            raise ValueError('Saved catalog is incomplete or inconsistent')
+        message = (f"Не удалось подключиться к каталогу студии. Сохранены цены от "
+                   f"{saved['checked']}. Публикация и отправка в IndexNow пропущены.")
+        print(f'::warning::{message}')
+        if summary := os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(summary, 'a', encoding='utf-8') as report:
+                print(message, file=report)
+        return False
+    data['checked'] = datetime.now(MOSCOW).date().isoformat()
     output = table(data)
     CAT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
-    Path('catalog.md').write_text(output)
+    markdown.write_text(output)
+    return True
+
+
+if __name__ == '__main__':
+    paths = sorted(Path(sys.argv[1]).glob('*.html')) if len(sys.argv) > 1 else []
+    publish = update_files(paths)
+    if target := os.getenv('GITHUB_OUTPUT'):
+        with open(target, 'a') as outputs:
+            print('publish=' + str(publish).lower(), file=outputs)
