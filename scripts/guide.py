@@ -111,7 +111,10 @@ def render(out, data, page):
     filters += select('event','Повод',dict.fromkeys(k for i in items for k in i['occasions']))
     page('picker.html','Подбор подарка по бюджету и поводу',f"""
     <div class="lead"><small>РОСТОВ-НА-ДОНУ　 /　 {dates}</small><h1>Какой подарок выбрать?</h1>
-    <p>Задайте бюджет без доставки и выберите повод. Для цветов поштучно мы умножим цену на количество. Упаковку и итоговую сумму уточните у флориста.</p></div>
+    <p>Задайте бюджет без доставки и выберите повод. Для цветов поштучно мы умножим цену на количество. Упаковку и итоговую сумму уточните у флориста.</p>
+    <p>Начните с <a href="budget.html">примеров букетов на разную сумму</a> или выберите подарок
+    <a href="recipients.html">для близкого человека или коллеги</a>.
+    Если важна дата, посмотрите <a href="occasions.html">идеи к праздникам</a>.</p></div>
     <form id="picker" class="filters" hidden>{filters}
     <label>До какой суммы, ₽<input type="number" min="0" step="1" name="limit" placeholder="Без ограничения"></label>
     <label>Цветов поштучно<input type="number" name="qty" value="5" min="1" max="999" required></label>
@@ -119,6 +122,8 @@ def render(out, data, page):
     <p>Цена «от» показывает нижнюю границу. При выборе бюджета скрыты работы с ценой по запросу. Наличие на дату подтвердит студия.</p>
     <noscript>Включите JavaScript для подбора или просмотрите все работы ниже.</noscript>
     <p role="status"></p><div class="grid results">{''.join(cards)}</div>
+    <p>Не нашли нужный оттенок? Посмотрите <a href="https://cvetyvpotoke.ru/assortiment/">ассортимент цветов студии</a>.
+    Чтобы обсудить замену с флористом, выберите похожую работу в <a href="https://cvetyvpotoke.ru/catalog.php">каталоге букетов и композиций</a>.</p>
     <script src="filter.js" defer></script>""")
 
     cards = []
@@ -144,6 +149,7 @@ def render(out, data, page):
     page('api.html','Открытый API и база знаний',f"""<div class="article"><h1>Данные студии</h1>
     <p>Открытый API для чтения. Запросы GET без регистрации и ключа. Ответы в JSON, кодировка UTF-8. Фильтруйте записи на своей стороне. Дата сверки каталога — {dates}.</p>
     <h2>Инструменты для ИИ</h2>
+    <p>В <a href="knowledge.html">базе знаний студии</a> показано, как отличить цену за стебель от цены готовой работы и когда уточнить стоимость у флориста.</p>
     <p><a href="openapi.json">OpenAPI 3.0.3</a> · <a href="knowledge.jsonl">База знаний JSONL</a> · <a href="AGENTS.md">AGENTS.md</a></p>
     <p>Каждая строка JSONL содержит id, тип type, источник source и данные data. Цены берите из записей product.
     Расчёты в ответах FAQ и сценариях относятся к дате их подготовки. Сведения о наличии уточняйте у флориста.</p>

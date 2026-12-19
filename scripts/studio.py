@@ -13,14 +13,52 @@ def load(name):
     return json.loads(Path(name).read_text())
 
 
+def rose_examples(stems):
+    """Compare the cost of flowers alone with a sample all-in budget."""
+    def rub(amount):
+        return f'{amount:,} ₽'.replace(',', ' ')
+
+    budget = 5000
+    rows = []
+    for key in ('ohara', 'candlelight'):
+        if key not in stems:
+            continue
+        rose = stems[key]
+        minimum = rose['price_type'] == 'from'
+        for count in (9, 11):
+            total = count * rose['price']
+            balance = budget - total
+            if balance < 0:
+                remainder = 'Бюджет превышен'
+            elif balance == 0:
+                remainder = '0 ₽'
+            else:
+                remainder = ('до ' if minimum else '') + rub(balance)
+            rows.append(f"""<tr><th scope="row">{e(rose['name'])} × {count}</th>
+            <td>{'от ' if minimum else ''}{rub(total)}</td><td>{remainder}</td></tr>""")
+    if not rows:
+        return ''
+    return f"""<section class="rose-budget">
+    <h2>Как распределить {rub(budget)} на букет и доставку</h2>
+    <p>Умножьте цену за стебель на количество роз и вычтите сумму из бюджета.
+    Сравните, сколько останется, если взять 9 роз вместо 11.</p>
+    <table><thead><tr><th scope="col">Сорт и количество</th><th scope="col">Только цветы</th>
+    <th scope="col">Остаток на упаковку и доставку</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+    <p>При цене «от» в последнем столбце указан максимальный остаток.
+    <a href="districts.html">Уточните стоимость доставки по вашему адресу в Ростове-на-Дону</a>
+    и введите её в калькулятор вместе со стоимостью оформления.</p>
+    <p><a href="roses.html">Чем отличаются сорта роз</a> ·
+    <a href="budget.html">Готовые букеты по бюджету</a></p></section>"""
+
+
 def studio(out, items, flowers, page, write, paths, dates):
     for name in ('AGENTS.md', 'scripts/studio.js', 'scripts/studio.css'):
         copy(name, out)
     paths.update(openapi=BASE+'openapi.json', agents=BASE+'AGENTS.md', jsonl=BASE+'knowledge.jsonl')
+    stems = {row['id']: row for row in items
+             if row['unit'] in ('стебель', 'шапочка') and not row['quote_required']}
     stem_rows = []
-    for row in items:
-        if row['unit'] not in ('стебель','шапочка') or row['quote_required']:
-            continue
+    for row in stems.values():
         title = e(row['name'])
         stem_rows.append(f"""<div class="stem">
         <img src="{e(row['photo'].removeprefix(BASE))}" alt="{e(row['description'])}">
@@ -30,7 +68,7 @@ def studio(out, items, flowers, page, write, paths, dates):
     if not stem_rows:
         raise ValueError('No single flowers')
     page('calculator.html','Калькулятор стоимости букета', f"""
-    <div class="lead"><small>РОСТОВ-НА-ДОНУ　 /　 {dates}</small><h1>Сколько стоит букет?</h1>
+    <div class="lead"><small>РОСТОВ-НА-ДОНУ　 /　 {dates}</small><h1>Калькулятор стоимости букета</h1>
     <p>Укажите количество каждого цветка. Одна шапочка гортензии считается за один стебель.
     Если хотя бы одна цена указана «от», результат покажет минимальную сумму.</p></div>
     <noscript>Для пересчёта включите JavaScript. Цены за единицу приведены ниже.</noscript>
@@ -45,6 +83,7 @@ def studio(out, items, flowers, page, write, paths, dates):
     <p><button type="reset">Очистить</button> <a href="delivery.html">Условия доставки</a></p>
     <a href="https://t.me/cvetyvpotoke">Обсудить состав с флористом ↗</a></div></form>
     <p><a href="meanings.html">Что означают цветы?</a> · <a href="builder.html">Собрать букет и написать флористу</a> · <a href="greetings.html">Подписать открытку</a></p>
+    {rose_examples(stems)}
     <script defer src="studio.js"></script>""")
 
     groups = {}

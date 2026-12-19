@@ -63,22 +63,19 @@
   }
   function choose(recipe, palette) {
     for (const i of inputs) i.value = recipe[i.closest('.stem').id] || 0
-    tone.selectedIndex = palette
+    tone.value = palette
     update()
   }
-  for (const [title,recipe,palette] of [
-    ['Облако · 5 шт.',{hydrangea:1,ohara:4},2],
-    ['Персик · 7 шт.',{coral:3,candlelight:4},3],
-    ['Румянец · 9 шт.',{sarah:5,ohara:4},2]
-  ]) {
-    if (!Object.keys(recipe).every(id => get(id)?.matches('.stem'))) continue
-    const btn = document.createElement('button')
-    btn.textContent = title
-    btn.onclick = () => choose(recipe,palette)
-    form.querySelector('.recipes').append(btn)
+  for (const btn of form.querySelectorAll('.recipes button[data-recipe]')) {
+    const recipe = JSON.parse(btn.dataset.recipe)
+    btn.onclick = () => {
+      choose(recipe,btn.dataset.palette)
+      get('composition').focus()
+    }
+    btn.hidden = false
   }
   form.oninput = update
-  get('clear').onclick = () => choose({},0)
+  get('clear').onclick = () => choose({},tone.options[0].value)
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(message.value)

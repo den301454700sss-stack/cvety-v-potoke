@@ -1,5 +1,6 @@
 """Validate generated pages, feeds and incremental notification behavior."""
 from pathlib import Path
+from datetime import date as calendar_date, datetime, timezone
 from urllib.parse import urljoin, urlsplit, parse_qs, parse_qsl, urlencode
 from catalog import price as display_price
 import json
@@ -76,6 +77,13 @@ def map_entries(filename):
     return dict(zip(locs, rows))
 
 pages = map_entries('sitemap.xml')
+date_records = json.loads(Path('.github/page-dates.json').read_text())
+assert set(date_records) == set(pages)
+for loc, node in pages.items():
+    assert len(node.findall(ns+'lastmod')) == 1
+    stamp = node.findtext(ns+'lastmod')
+    assert calendar_date.fromisoformat(stamp) <= datetime.now(timezone.utc).date()
+    assert date_records[loc] == {'digest': old[loc], 'lastmod': stamp}
 text_urls = (site / 'sitemap.txt').read_text(encoding='utf-8').splitlines()
 assert text_urls == list(pages), 'Text and XML sitemaps differ'
 assert all(not any(char.isspace() for char in url) for url in text_urls)
@@ -175,6 +183,18 @@ seasons = html.fromstring((site/'seasons.html').read_text())
 assert len(seasons.xpath('//section')) == 12
 assert {f"care.html#{x['id']}" for x in flowers} <= set(seasons.xpath('//main//a/@href'))
 builder = html.fromstring((site/'builder.html').read_text())
+stems = {item['id']: item for item in items if not item['quote_required']
+         and item['unit'] in ('стебель','шапочка')}
+for button in builder.xpath('//button[@data-recipe]'):
+    recipe = json.loads(button.get('data-recipe'))
+    assert set(recipe) <= set(stems)
+    total = sum(stems[k]['price'] * qty for k,qty in recipe.items())
+    label = button.getparent().xpath('string(./strong)')
+    assert str(total)+'₽' == ''.join(label.removeprefix('от ').split())
+    assert label.startswith('от ') == any(stems[k]['price_type']=='from' for k in recipe)
+if {'ohara','candlelight','hydrangea','sarah','coral'} <= set(stems):
+    assert len(builder.xpath('//button[@data-recipe]')) == 3
+    assert len(calc.xpath('//section[@class="rose-budget"]//tbody/tr')) == 4
 assert builder.xpath('//input/@data-cost') == calc.xpath('//input/@data-cost')
 assert builder.xpath('//input/@data-mode') == calc.xpath('//input/@data-mode')
 

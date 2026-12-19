@@ -29,6 +29,37 @@ IDEAS = [
     ('hippeastrum','Для новогоднего стола поставьте гиппеаструм в тяжёлую вазу. Оставьте место для раскрытия крупных цветков.')
 ]
 
+# Both the visible examples and the interactive presets use these quantities.
+RECIPES = [
+    ('Облако', {'hydrangea': 1, 'ohara': 4}, 'Нежно-розовая',
+     'Гортензия придаёт объём даже небольшому букету.'),
+    ('Персик', {'coral': 3, 'candlelight': 4}, 'Коралловая',
+     'Кремовые розы смягчают яркий оттенок коралловых пионов.'),
+    ('Румянец', {'sarah': 5, 'ohara': 4}, 'Нежно-розовая',
+     'Для плавного перехода оттенков попросите подобрать розы в тон пионам.'),
+]
+
+
+def bouquet_recipes(stems):
+    cards = []
+    for title, amounts, palette, tip in RECIPES:
+        if not amounts.keys() <= stems.keys():
+            continue
+        cost = sum(stems[k]['price'] * qty for k, qty in amounts.items())
+        prefix = 'от ' if any(stems[k]['price_type'] == 'from' for k in amounts) else ''
+        total = f'{cost:,}'.replace(',', ' ')
+        lines = ''.join(f'<li><a href="#{k}">{e(stems[k]["name"])}</a> × {qty}</li>'
+                        for k, qty in amounts.items())
+        cards.append(f"""<article><h3>{e(title)} · {sum(amounts.values())} шт.</h3>
+        <strong>{prefix}{total} ₽</strong><ul>{lines}</ul><p>{e(tip)}</p>
+        <button hidden type="button" data-recipe="{e(json.dumps(amounts))}"
+        data-palette="{e(palette)}">Выбрать «{e(title)}»</button></article>""")
+    if not cards:
+        return ''
+    return f"""<div class="recipes"><h2>Готовые сочетания</h2>
+    <p>Указана стоимость цветов без оформления и доставки. Для цен «от» показана минимальная сумма.</p>
+    <div class="grid">{''.join(cards)}</div></div>"""
+
 
 def garden(out, data, page, date):
     for f in ('garden.js','garden.css'):
@@ -85,12 +116,13 @@ def garden(out, data, page, date):
         <input aria-label="{name}, количество" type="number" min="0" max="999" step="1" value="0"
         data-name="{name}" data-cost="{x['price']}" data-mode="{x['price_type']}" inputmode="numeric"></div>""")
     page('builder.html','Конструктор букета в Ростове-на-Дону',assets+f"""
-    <div class="lead"><small>РОСТОВ-НА-ДОНУ　 /　 {date}</small><h1>Соберите свой букет</h1>
-    <p>Начните с готового сочетания или укажите количество вручную. Палитра — пожелание флористу.
-    Наличие, оттенки и итоговую стоимость согласуйте в студии.</p>
+    <div class="lead"><small>РОСТОВ-НА-ДОНУ　 /　 {date}</small><h1>Конструктор букета</h1>
+    <p>Выберите сочетание или <a href="#composition">укажите состав вручную</a>.
+    Палитру и количество цветов можно менять. Наличие, оттенки и итоговую стоимость согласуйте с флористом.</p>
     <a href="seasons.html">Что сейчас в сезоне?</a> · <a href="meanings.html">Язык цветов</a></div>
     <noscript>Включите JavaScript для расчёта и подготовки сообщения.</noscript>
-    <div class="workshop"><div><h2>Состав</h2><div class="recipes"></div>{''.join(rows)}</div>
+    <div class="workshop">{bouquet_recipes(stems)}
+    <div><h2 id="composition" tabindex="-1">Состав букета</h2>{''.join(rows)}</div>
     <div class="estimate"><h2>Ваш букет</h2>
     <label>Палитра<select id="tone"><option>На выбор флориста</option><option>Кремовая</option><option>Нежно-розовая</option><option>Коралловая</option><option>Контрастная</option></select></label>
     <div id="preview"></div><output aria-live="polite" id="sum"></output>
@@ -101,7 +133,7 @@ def garden(out, data, page, date):
     <small role="status" id="status"></small><p><a href="https://t.me/cvetyvpotoke">Написать флористу ↗</a></p>
     <a href="https://cvetyvpotoke.ru/">Заказать на сайте студии ↗</a>
     <small>Вставьте текст самостоятельно. Заказ автоматически не отправляется.</small></div></div>
-    <nav class="menu"><a href="calculator.html">Учесть упаковку и доставку</a><a href="greetings.html">Выбрать открытку</a><a href="care.html">Уход за букетом</a></nav>""")
+    <nav class="menu"><a href="calculator.html">Учесть упаковку и доставку</a><a href="budget.html">Сравнить с готовыми букетами</a><a href="greetings.html">Выбрать открытку</a><a href="care.html">Уход за букетом</a></nav>""")
 
 
 def track(out):

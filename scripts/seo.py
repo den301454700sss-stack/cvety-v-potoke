@@ -1,10 +1,13 @@
 """Search metadata for the public GitHub Pages project."""
 import json
 import re
+from datetime import date, datetime, timezone
+from pathlib import Path
 from urllib.parse import urljoin
 from xml.etree import ElementTree as ET
 
 from lxml import html
+from indexnow import snapshot
 
 BASE = 'https://den301454700sss-stack.github.io/cvety-v-potoke/'
 VERIFY = """<meta name="google-site-verification" content="pwNPo0irzZs6RyNx6QLUyQNVGmhYWhQmAO7XsCHK2-0">
@@ -37,6 +40,30 @@ def faq(tree):
     if len(pairs) != 500 or len({p["name"].casefold() for p in pairs}) != 500:
         raise ValueError('Incomplete FAQ')
     return pairs
+
+
+def update_sitemap_dates(out, history=Path('.github/page-dates.json')):
+    """Record one UTC date per content revision, not per run or HTTP response."""
+    fingerprints = snapshot(out)  # Ignores routine catalog verification dates.
+    previous = json.loads(history.read_text()) if history.exists() else {}
+    today = datetime.now(timezone.utc).date()
+    current = {}
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    tree = ET.parse(out / 'sitemap.xml')
+    for entry in tree.findall(ns + 'url'):
+        url = entry.findtext(ns + 'loc')
+        digest = fingerprints[url]
+        stored = previous.get(url, {})
+        changed = (date.fromisoformat(stored['lastmod'])
+                   if stored.get('digest') == digest else today)
+        if changed > today:
+            raise ValueError(f'Future lastmod for {url}')
+        current[url] = {'digest': digest, 'lastmod': changed.isoformat()}
+        ET.SubElement(entry, ns + 'lastmod').text = changed.isoformat()
+    ET.register_namespace('', ns[1:-1])
+    ET.indent(tree)
+    tree.write(out / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    history.write_text(json.dumps(current, indent=2, sort_keys=True) + '\n')
 
 
 def generate(out, data):

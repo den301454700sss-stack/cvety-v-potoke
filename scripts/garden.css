@@ -5,8 +5,17 @@
 .month summary{cursor:pointer;color:#85354a}
 .care article{background:white;padding:24px;border-radius:18px}
 .care a{text-decoration:underline}
-.recipes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.recipes button{border:0;background:#193e35;color:white;padding:12px 16px;border-radius:24px;cursor:pointer;font:inherit}
+.recipes{grid-column:1/-1}
+.recipes h2{margin:0}
+.recipes .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.recipes article{display:flex;flex-direction:column;align-items:start;background:white;padding:20px;border-radius:18px}
+.recipes h3{margin-top:0}
+.recipes ul{margin:12px 0 0;padding:0;list-style:none}
+.recipes a{text-decoration:underline}
+.recipes p{font-size:15px}
+.recipes button{margin-top:auto;border:0;background:#193e35;color:white;padding:10px 16px;border-radius:24px;cursor:pointer;font:inherit}
+.recipes button:hover{background:#85354a}
+@media(max-width:760px){.recipes .grid{grid-template-columns:1fr}.recipes article{padding:16px}}
 .workshop :is(input,textarea,select){width:100%;min-width:0;padding:9px;border-radius:10px;border:1px solid #89998c;font:inherit;color:inherit}
 .workshop .estimate{max-height:calc(100vh - 28px);overflow:auto}
 .workshop .stem:target,.month:target{border-color:#953e52}

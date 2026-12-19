@@ -8,6 +8,13 @@
 .estimate label{display:grid;grid-template-columns:1fr 45%;align-items:center;margin:9px 0;font-size:15px}
 .estimate h2{margin:0}
 .estimate output{display:block;margin-top:24px;font:36px Georgia;color:#85354a}
+.rose-budget{max-width:820px}
+.rose-budget table{display:table;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+.rose-budget :is(th,td){min-width:0;padding:12px 8px}
+.rose-budget thead{background:#e5ede4}
+.rose-budget tbody th{font-weight:normal}
+.rose-budget td{white-space:nowrap}
+@media(max-width:540px){.rose-budget table{font-size:14px}.rose-budget :is(th,td){padding:9px 4px}.rose-budget th{overflow-wrap:anywhere}}
 .note:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;background:#f3e6df;padding:22px;border-radius:18px}
 .note:nth-child(3n+2){background:#e6eee6}
 .note p{font:22px/1.4 Georgia;margin:0 0 24px}

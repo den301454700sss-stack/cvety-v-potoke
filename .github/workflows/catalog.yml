@@ -87,14 +87,14 @@ jobs:
           python scripts/build.py
           python scripts/test_guide.py
           python scripts/indexnow.py manifest
-      - name: Save verified catalog
+      - name: Save verified catalog and page modification dates
         if: steps.prices.outputs.publish == 'true'
         run: |
-          git add -- catalog.json catalog.md
+          git add -- catalog.json catalog.md .github/page-dates.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Сверить каталог с сайтом студии'
+            git commit -m 'Сохранить сверенный каталог и даты изменения страниц'
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v5

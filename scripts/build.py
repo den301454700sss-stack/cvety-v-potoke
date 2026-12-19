@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urldefrag
 from xml.etree import ElementTree as ET
 
 import markdown
-from seo import generate, BASE
+from seo import generate, update_sitemap_dates, BASE
 from guide import render
 from markdown.extensions import toc
 from lxml import html
@@ -73,6 +73,10 @@ for doc in Path('.').glob('*.md'):
     content = re.sub(r'href="([\w-]+)\.md(?=["#])', r'href="\1.html', content)
     if doc.stem == 'FAQ':
         content += '<script defer src="search.js"></script>'
+    if doc.stem == 'knowledge':
+        content += '<p><a href="api.html">Как получить цены и описания через открытый API</a></p>'
+    if doc.stem == 'occasions':
+        content += '<p>К заказу можно подобрать <a href="greetings.html">поздравление для открытки</a>. Добавьте одну личную деталь, например, за что вы благодарны получателю.</p>'
     banner = '' if doc.stem == 'catalog' else (
         f'<aside>В статьях приведены примеры расчётов. <a href="index.html">Цены каталога на {date}</a></aside>')
     page(doc.stem + '.html', text.splitlines()[0].lstrip('# '),
@@ -139,6 +143,7 @@ from review import audit
 audit(out, data)
 
 track(out)
+update_sitemap_dates(out)
 
 # Every listed page must be reachable from the homepage without JavaScript.
 home = html.fromstring((out / 'index.html').read_text())
